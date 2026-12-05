@@ -36,6 +36,8 @@ git push -u origin main
 推送后仓库 Settings → Pages → Deploy from a branch → main / (root)，1–2 分钟后访问 <https://jutraman.github.io/r-statistic/>。
 `.gitignore` 已排除 `data/`、`output/`（患者数据不入库）；push 前用 `git status` 再确认一遍。
 
+国内镜像（Gitee）：<https://gitee.com/jutraman/r-statistic>；`git push` 会同时推送 GitHub 与 Gitee。
+
 ## 资源
 
 | 阶段 | 资源 | 地址 |
