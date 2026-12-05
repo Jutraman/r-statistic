@@ -52,8 +52,8 @@ git push -u origin main
 
 ## 打卡
 
-- 页面打卡（index.html）存浏览器 localStorage，仅本机可见
-- 推荐每日 `git push` 学习脚本——GitHub 贡献图即打卡记录，仓库即学习成果集
+- 打卡存本机浏览器；换设备：页面「备份到云端」→ 复制 JSON → GitHub/Gitee 网页编辑 `progress.json` 粘贴提交 → 新设备「云端恢复」
+- 每日 `git push` 学习脚本——GitHub 贡献图即打卡记录，仓库即学习成果集
 
 ## 数据
 

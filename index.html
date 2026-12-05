@@ -31,6 +31,14 @@
   .progress-top b{font-size:16px}
   .bar{height:10px; background:var(--line); border-radius:6px; overflow:hidden; margin-top:10px}
   .bar>span{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--blue),var(--teal)); border-radius:6px; transition:width .4s}
+  .cloud-row{display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap}
+  .cbtn{border:1px solid var(--blue); background:#fff; color:var(--blue); border-radius:8px;
+    padding:5px 14px; font-size:13px; cursor:pointer}
+  .cbtn:hover{background:var(--blue); color:#fff}
+  .cmsg{font-size:12.5px; color:var(--muted)}
+  .backup-panel{margin-top:12px; padding:12px 14px; border:1px dashed var(--line); border-radius:8px; font-size:13px}
+  .backup-panel textarea{width:100%; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:12px;
+    border:1px solid var(--line); border-radius:6px; padding:8px; background:#f8fafc; color:var(--ink); box-sizing:border-box}
   nav.toc{
     background:var(--card); border:1px solid var(--line); border-radius:12px;
     padding:12px 22px; margin-bottom:28px; font-size:14px;
@@ -86,9 +94,23 @@
 <div class="progress-card">
   <div class="progress-top">
     <b>进度：<span id="doneCount">0</span> / 28 天</b>
-    <span style="color:var(--muted);font-size:13px">勾选每天第一列打卡（本机保存）</span>
+    <span style="color:var(--muted);font-size:13px">勾选每天第一列打卡（存本机浏览器）</span>
   </div>
   <div class="bar"><span id="bar"></span></div>
+  <div class="cloud-row">
+    <button type="button" class="cbtn" id="btnRestore">☁️ 云端恢复</button>
+    <button type="button" class="cbtn" id="btnBackup">⬆️ 备份到云端</button>
+    <span id="cloudMsg" class="cmsg"></span>
+  </div>
+  <div id="backupPanel" class="backup-panel" style="display:none">
+    <p>① 点「备份」已自动复制下方 JSON → ② 打开云端编辑页，全选粘贴替换 → ③ Commit 提交</p>
+    <textarea id="progressJson" rows="5" readonly></textarea>
+    <p>
+      编辑入口：
+      <a class="ext" href="https://github.com/Jutraman/r-statistic/edit/main/progress.json">GitHub</a> ·
+      <a class="ext" href="https://gitee.com/jutraman/r-statistic/edit/main/progress.json">Gitee（国内快）</a>
+    </p>
+  </div>
 </div>
 
 <nav class="toc">
@@ -223,10 +245,26 @@
 <script>
 (function(){
   var KEY = 'r-statistic-plan-v1';
+  var SOURCES = [
+    'https://api.github.com/repos/Jutraman/r-statistic/contents/progress.json',
+    'https://cdn.jsdelivr.net/gh/Jutraman/r-statistic@main/progress.json'
+  ];
   var state = {};
   try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
 
   var dayBoxes = document.querySelectorAll('input[data-day]');
+  var msg = document.getElementById('cloudMsg');
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  function countDone(){ var n = 0; dayBoxes.forEach(function(cb){ if(cb.checked) n++; }); return n; }
+
+  function applyState(){
+    dayBoxes.forEach(function(cb){
+      cb.checked = !!state[cb.getAttribute('data-day')];
+      cb.closest('tr').classList.toggle('done', cb.checked);
+    });
+    update();
+  }
 
   dayBoxes.forEach(function(cb){
     var k = cb.getAttribute('data-day');
@@ -234,18 +272,65 @@
     if(cb.checked){ cb.closest('tr').classList.add('done'); }
     cb.addEventListener('change', function(){
       state[this.getAttribute('data-day')] = this.checked;
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+      save();
       this.closest('tr').classList.toggle('done', this.checked);
       update();
     });
   });
 
   function update(){
-    var done = 0;
-    dayBoxes.forEach(function(cb){ if(cb.checked) done++; });
-    document.getElementById('doneCount').textContent = done;
-    document.getElementById('bar').style.width = (done / dayBoxes.length * 100) + '%';
+    document.getElementById('doneCount').textContent = countDone();
+    document.getElementById('bar').style.width = (countDone() / dayBoxes.length * 100) + '%';
   }
+
+  function fetchCloud(cb){
+    var i = 0;
+    (function next(){
+      if(i >= SOURCES.length){ cb(null); return; }
+      fetch(SOURCES[i++]).then(function(r){ return r.ok ? r.text() : null; }).then(function(t){
+        if(!t){ next(); return; }
+        var raw = t;
+        try {
+          var j = JSON.parse(t);
+          if(j && typeof j.content === 'string'){ raw = atob(j.content.replace(/\s+/g, '')); }
+          JSON.parse(raw);
+          cb(raw);
+        } catch(e){ next(); }
+      }).catch(function(){ next(); });
+    })();
+  }
+
+  function restore(silent){
+    if(!silent){ msg.textContent = '云端读取中…'; }
+    fetchCloud(function(raw){
+      if(raw){
+        try { state = JSON.parse(raw); } catch(e){ msg.textContent = '✗ 云端数据格式错误'; return; }
+        save(); applyState();
+        msg.textContent = '✓ 已从云端恢复（' + countDone() + '/28 天）';
+      } else {
+        msg.textContent = '✗ 云端无数据或网络不通，稍后重试';
+      }
+    });
+  }
+
+  document.getElementById('btnRestore').addEventListener('click', function(){ restore(false); });
+
+  document.getElementById('btnBackup').addEventListener('click', function(){
+    var json = JSON.stringify(state, null, 2);
+    var ta = document.getElementById('progressJson');
+    ta.value = json;
+    document.getElementById('backupPanel').style.display = 'block';
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    if(!ok && navigator.clipboard){ navigator.clipboard.writeText(json); }
+    msg.textContent = ok ? '已复制 JSON → 打开编辑链接粘贴提交即可' : 'JSON 已生成，请手动全选复制';
+  });
+
+  var fresh = false;
+  try { fresh = !localStorage.getItem(KEY); } catch(e){}
+  if(fresh){ restore(true); }
+
   update();
 })();
 </script>
