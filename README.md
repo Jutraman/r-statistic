@@ -65,6 +65,19 @@ git push -u origin main
 
 国内镜像（Gitee）：<https://gitee.com/jutraman/r-statistic>；`git push` 会同时推送 GitHub 与 Gitee。
 
+## 部署排错
+
+Pages 部署偶发失败（`actions/deploy-pages` 步骤报错，前序 `configure-pages`/`upload-pages-artifact` 都成功）。
+属于 GitHub 侧瞬时问题，**推一个空提交重跑即可**：
+
+```bash
+git commit --allow-empty -m "chore: 重新触发 Pages 部署"
+git push
+```
+
+判断方法：`git ls-tree -r origin/main --name-only | grep 文件名` 若远程有该文件而网页 404，
+说明是部署未落地，不是推送失败。
+
 ## 资源
 
 | 阶段 | 资源 | 地址 |
