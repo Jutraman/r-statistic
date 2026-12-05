@@ -16,6 +16,11 @@
 | 多重插补 m 的常用值 | 20（缺失比例高时 m ≥ 缺失百分比） | FIMD / batch01 |
 | MICE 迭代次数 maxit | 10 通常足够；需看收敛图 | batch01 |
 | 校准斜率合格区间 | 截距 ≈ 0，斜率 ≈ 1 | batch01 |
+| **20:1 规则**（预测模型免验证门槛） | 有效样本量 ÷ **考察过的预测项数** > 20 | Harrell 清单 / batch02 |
+| 20:1 的分子 | 连续结局=人数；生存=**事件数**；二分类=**事件与非事件的较小者** | 同上 |
+| 20:1 的分母 | 含非线性项、交互项、试过的变换、试过的切点、被剔除变量 | 同上 ★易错 |
+| 验证所需 bootstrap 次数 | Harrell 建议 **400 起**（非 200） | 同上 |
+| bootstrap 必须重跑什么 | **整个建模过程**，不只是最终模型 | 同上 ★ |
 
 ## B · 统计选择阈值
 
@@ -31,6 +36,13 @@
 | PH 假设判定 | `cox.zph` 任一 p<0.05 → 不成立 | batch01 |
 | 竞争风险 1-KM 偏差方向 | 1-KM **高估**累积发生率 | batch01 |
 | Hosmer-Lemeshow 判读 | p>0.05 为无显著失拟（注意：对分组数 g 敏感） | batch01 |
+| **正态性检验选检验** | ❌ 站不住：秩检验平均更有力，检验本身有不确定性 | Harrell / batch02 |
+| 卡方 vs Fisher（修正口径） | 卡方在**期望频数 > 1.0** 时已相当准确；Fisher 的 p 值系统性偏大 | Harrell / batch02 |
+| **Wilcoxon 检验什么** | 随机序 P(X>Y)=0.5，**不是中位数/均值差** | Harrell / batch02 ★ |
+| 位置差估计 | `wilcox.test(..., conf.int=TRUE)` 给 Hodges-Lehmann 估计 | batch02 |
+| 均值±SD 适用性 | **不对称/右偏分布不适用**（临床检验指标多数右偏）→ 用分位数 | Harrell / batch02 |
+| 结多或零点堆积时 | 中位数也不是好描述量 → 均值 + bootstrap CI | Harrell / batch02 |
+| t vs Wilcoxon 效率 | 正态成立时 t 相对 Wilcoxon 效率仅 0.96 | Harrell / batch02 |
 
 ## C · 函数与默认行为（易错）
 
@@ -54,6 +66,12 @@
 | `gtsummary` 分层 | 官方标注仍在开发中，不能指望 `tbl_strata` 做复杂分层 | Epi Handbook ch19 |
 | `replace_na()` 对因子 | 直接加新值会 `invalid factor level` → 先 `fct_expand()` | Epi Handbook ch47 |
 | `scale_fill_manual()` | 色数 < 因子水平数 → "Insufficient values in manual scale" | Epi Handbook ch47 |
+| `mice()` 的 predictorMatrix | **不校验编码**：方法不认识的码被静默忽略/误读，不报错 | mice 文档 / batch02 ★ |
+| `mice` 多层编码 | `-2`=聚类，`1`=固定效应，`2`=固定+随机；**不同包含义不同** | 同上 |
+| `as.integer()` 字符型 | 直接转会得 NA → 必须 `as.integer(factor(x))` | 同上 |
+| `cut(x, 4)` | 按**等宽**切 4 段；按等比例要用 `quantile` 设 breaks | Health Data Sci ch8.6 |
+| `finalfit()` | 一行出"单因素+多因素"合并表；Cox 结局写 `"Surv(t, e)"` 字符串 | finalfit 文档 / batch02 |
+| `summary_factorlist()` | 4 行出 Table 1，`cont="median"` 切非参数 | 同上 |
 
 ## D · 数据质量红旗
 
@@ -108,11 +126,46 @@ dcurves::dca(Surv(time, event_factor) ~ pred, data = dat, time = 1.5)
 dcurves::dca(cancer ~ marker, data = dat, as_probability = "marker") |>
   dcurves::net_intervention_avoided() |> plot(smooth = TRUE)
 
+# 四行出 Table 1 + 双因素表 + OR 图
+dat |> summary_factorlist(dependent, explanatory, p = TRUE, cont = "median")
+dat |> finalfit(dependent, explanatory)
+dat |> finalfit(dependent, explanatory, explanatory_multi = c("age", "bili"))
+dat |> or_plot(dependent, explanatory)
+
+# 插补后检查实际用的矩阵与方法
+imp <- mice(dat, m = 20, print = FALSE)
+imp$predictorMatrix; imp$method
+
+# Wilcoxon 的位置差估计（不是中位数差）
+wilcox.test(y ~ group, data = dat, conf.int = TRUE)
+
 # 回归表加料
 tbl_regression(fit, exponentiate = TRUE) |>
   add_global_p() |> add_vif() |> add_q() |> add_glance_source_note() |>
   bold_p(t = 0.05) |> bold_labels()
 ```
+
+## H · 术语纠正（稿件硬伤）
+
+| 错误写法 | 正确 | 说明 |
+|---|---|---|
+| 用 risk 描述 OR | **odds** | OR=0.8 是比值降 20%，不是风险降 20% |
+| 用 risk ratio 描述 Cox HR | **hazard ratio** | HR 是**瞬时事件率**之比 |
+| multivariate（多因素）模型 | **multivariable** | multivariable=一个结局+多因子；multivariate=**多个结局** |
+| 秩和检验比较中位数 | 比较**分布位置/随机序** | 见 B 节 |
+| rate 与 probability 混用 | 区分 | rate=单位时间发生数 |
+| 只报 P<0.05 / NS | 报**精确 P 到 3 位** | 仅 P<0.001 例外 |
+
+## I · 图表规范（期刊级）
+
+| 规则 | 来源 |
+|---|---|
+| 饼图 = 视觉灾难，不用 | Harrell |
+| 柱状图误差棒常不科学；偏态或每组<15 例应画**原始点** | Harrell |
+| **点图优于柱图**（类别多、名称可读、误差棒不产生视觉错觉） | Harrell |
+| 直接标注类别，少用图例 | Harrell |
+| 多面板图 > 一图多色 | Harrell |
+| 连续变量保持连续，别为画图而分组 | Harrell |
 
 ## G · 待验证 / 存疑
 

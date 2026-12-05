@@ -48,8 +48,49 @@ ggsave("output/figures/km_20261206.tiff", width = 6, height = 4,
 - 小数位统一（一般 1–2 位；P 值 <0.001 写 "<0.001"，不写 0.000）
 
 ```r
-# P 值格式化
+# P 值格式化：要求精确到 3 位小数，不用 "NS" 或 "P<0.05"
 fmt_p <- function(p) ifelse(p < 0.001, "<0.001", sprintf("%.3f", p))
+```
+
+期刊通行要求（Harrell 建议）：
+- **报告精确 P 值到 3 位小数**，而不是 `NS` 或 `P<0.05`；仅 `P<0.001` 例外
+- **每个 P 值都要标明用了什么检验**（表注/图注里写清）
+- 所有重要结果给 **95% CI**；若给 SE 必须说明理由
+
+## 术语纠正（Harrell 清单）
+
+这些混用在国内稿件里极其普遍，是审稿人一眼能看出的硬伤。
+
+| 常见错误 | 正确表述 | 原因 |
+|---|---|---|
+| 用 "risk" 描述 OR | **odds**（比值） | OR=0.8 是"比值降低 20%"，**不是风险降低 20%** |
+| 用 "risk ratio" 描述 Cox 的 HR | **hazard ratio（风险率比）** | HR 是**瞬时事件率**之比，不是累积风险之比 |
+| **multivariate** 模型（多因素） | **multivariable**（多变量） | multivariable = 一个结局 + 多个预测因子；multivariate = **多个结局变量**同时建模 |
+| "rate" 与 "probability" 混用 | 区分 | rate 是单位时间发生数，probability 是概率 |
+| 百分比不写分母 | 写清列/行百分比 | — |
+
+中文里对应关系：
+- **多因素分析** → multivariable analysis（一个结局）
+- **多变量分析** → multivariate analysis（多个结局，如 MANOVA）
+
+## 图形规范（期刊级）
+
+| 规则 | 说明 |
+|---|---|
+| **不要用饼图** | 人眼比较角度能力极差 |
+| **慎用带误差棒的柱状图** | 柱长无意义（基线不是 0）；偏态分布或每组 <15 例时应**展示原始数据点** |
+| **点图优于柱图** | 可容纳更多类别、类名可读、误差棒双向不产生视觉错觉 |
+| **直接标注类别名** | 尽量不用图例，减少来回查找 |
+| **多面板优于同图多色** | 分面图比"一图 8 种颜色"更易读 |
+| **保持连续变量连续** | 不要为了画图而分组 |
+
+```r
+# 替代柱状图：点图 + 误差棒 + 原始点
+ggplot(dat, aes(x = group, y = value)) +
+  geom_jitter(width = 0.12, alpha = 0.35, size = 1) +
+  stat_summary(fun = median, fun.min = ~quantile(.x, .25),
+               fun.max = ~quantile(.x, .75), geom = "pointrange") +
+  theme_bw() + labs(x = NULL, y = "胆红素 (mg/dL)")
 ```
 
 ## 常见审稿意见与应对

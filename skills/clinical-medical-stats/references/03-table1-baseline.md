@@ -59,6 +59,61 @@ res <- compareGroups(group ~ age + sex + bili + albumin + stage, data = dat)
 export2word(createTable(res, show.all = TRUE), file = "output/tables/table1.docx")
 ```
 
+## 方案 D：finalfit（最快出表，Table1 + 回归表 + 图一条龙）
+
+英国爱丁堡团队开发，专为临床论文设计。**四行代码从数据到可投稿的表和图**：
+
+```r
+library(finalfit)
+
+explanatory <- c("age", "sex", "bili", "albumin", "stage")
+dependent   <- "event"
+
+# ① Table 1（含组间检验）
+dat |> summary_factorlist(dependent, explanatory,
+                          p = TRUE,                 # 加 P 值列
+                          cont = "median",          # 连续变量用中位数
+                          cont_range = TRUE,        # 显示四分位
+                          add_dependent_label = TRUE)
+
+# ② 单因素 + 多因素合并成一张表
+dat |> finalfit(dependent, explanatory)
+
+# ③ 指定哪些变量进多因素模型
+dat |> finalfit(dependent, explanatory,
+                explanatory_multi = c("age", "bili", "stage"))
+
+# ④ Cox 模型（结局直接写 Surv）
+dat |> finalfit("Surv(time_m, event)", explanatory)
+
+# ⑤ OR / HR 森林图
+dat |> or_plot(dependent, explanatory)
+dat |> hr_plot("Surv(time_m, event)", explanatory)
+```
+
+进阶选项：
+
+```r
+summary_factorlist(
+  dependent, explanatory,
+  cont_nonpara = c(1, 3),        # 指定哪些连续变量用非参数（按在 explanatory 中的位置）
+  p_cont_para  = "t.test",       # 参数检验用 t / aov
+  add_row_totals = TRUE,
+  include_row_missing_col = TRUE,  # 加缺失列
+  fit_id = TRUE                    # 为后续表格合并做准备
+)
+```
+
+需要分步控制时，用底层函数：
+
+```r
+dat |> glmuni(dependent, explanatory) |> fit2df(estimate_suffix = " (单因素)")
+dat |> glmmulti(dependent, explanatory) |> fit2df(estimate_suffix = " (多因素)")
+# 再用 finalfit_merge() 合并
+```
+
+**适用判断**：想要"5 分钟出投稿级表" → finalfit；想要"完全掌控格式" → gtsummary。
+
 ## 方案 C：tableone
 
 ```r

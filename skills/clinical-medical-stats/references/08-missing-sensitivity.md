@@ -94,6 +94,34 @@ summary(pool, exponentiate = TRUE, conf.int = TRUE)
 
 **不要**：把所有变量无脑塞进去（尤其高维时会引起共线问题）；不要插补后再做变量筛选（会低估不确定性）。
 
+### ⚠️ 预测矩阵（predictorMatrix）的隐藏陷阱
+
+`mice()` 内部用一张"预测矩阵"决定"用哪些变量去插补哪个变量"：行 = 待插补变量，列 = 候选预测变量，`1` 表示用、`0` 表示不用。
+
+**关键陷阱：`mice()` 不检查你设的编码是否合理。** 方法不认识的编码会被**静默忽略或误当作别的含义**，不报错。
+
+```r
+imp <- mice(dat, m = 20, print = FALSE)
+imp$predictorMatrix   # 查看实际用的矩阵
+imp$method            # 查看每个变量用的方法
+```
+
+多层模型另有编码（`-2` = 聚类变量，`1` = 固定效应，`2` = 固定+随机效应），且**不同包对同一个数字含义不同**（`miceadds`、`micemd`、`mitml` 各不相同）。用之前务必查 `?mice.impute.2l.lmer` 一类帮助页。
+
+### 字符型变量不能直接插补
+
+```r
+dat$school <- as.integer(factor(dat$school))   # ✅
+# dat$school <- as.integer(dat$school)          # ❌ 字符直接 as.integer 得 NA
+```
+
+### 模拟缺失做敏感性分析
+
+```r
+# ampute() 能在完整数据上人为制造不同机制的缺失，用于验证插补方案
+amp <- ampute(dat, prop = 0.3, mech = "MAR")$amp
+```
+
 ### 缺失比例很高时
 
 ```r
