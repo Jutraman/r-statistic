@@ -98,24 +98,84 @@ best <- pROC::coords(roc_obj, "best", ret = c("threshold", "sensitivity", "speci
 
 ## 5. 校准（最容易漏、审稿必问）
 
-```r
-# 校准曲线
-cal <- calibrate(fit, method = "boot", B = 500)
-plot(cal)
-```
+### 5.1 先理解本质
+
+**校准曲线 = 把预测概率分箱，画"每箱的平均预测概率"对"该箱的实际事件率"的散点图。**
+
+想通这一点就明白：**校准曲线不限于 logistic/Cox**——随机森林、Lasso、SVM、任何能输出概率/风险的模型都能画，自己手工分箱也能画。
 
 判读：
-- 曲线贴近 45° 对角线 → 校准良好
+- 贴近 45° 对角线 → 校准良好
 - 呈 S 形 → 预测过于极端（高估高、低估低）
-- 整体偏离 → 系统性高/低估
+- 整体偏离对角线 → 系统性高/低估
 
-理想值：
+### 5.2 四种实现（按需选）
+
+**方法 A：rms（内部 bootstrap 验证，最经典）**
 
 ```r
-# 校准斜率（intercept ≈ 0, slope ≈ 1）
-# Hosmer-Lemeshow：p > 0.05 表示无显著失拟
-ResourceSelection::hoslem.test(dat$event, fitted(fit), g = 10)
+library(rms)
+dd <- datadist(train); options(datadist = "dd")
+fit <- lrm(event ~ age + bili + albumin + stage, data = train, x = TRUE, y = TRUE)
+
+cal <- calibrate(fit, method = "boot", B = 500)   # 或 method="crossvalidation"
+plot(cal, xlim = c(0, 1), ylim = c(0, 1),
+     xlab = "预测概率", ylab = "实际概率")
+
+# 外部验证集：用 val.prob()
+phat_test <- predict(fit, test, type = "fitted")
+val.prob(phat_test, test$event, cex = 1)          # 同时给出各类校准指标
 ```
+
+**方法 B：riskRegression（训练/测试集都能出，带 CI）**
+
+```r
+library(riskRegression)
+fit_glm <- glm(event ~ age + bili + albumin, data = train, family = binomial)
+
+Score(list("模型" = fit_glm), formula = event ~ 1,
+      data = test,                     # 换 test 即外部验证
+      metrics = c("auc", "brier"),
+      plots = "calibration",
+      null.model = TRUE, conf.int = TRUE, B = 500) |> plotCalibration()
+```
+
+**方法 C：tidymodels + probably（作者当前推荐，ggplot2 风格、任意模型）★**
+
+```r
+library(probably); library(ggplot2)
+
+cal_plot_breaks(res, num_breaks = 9)   # 分箱平均（最经典）
+cal_plot_logistic(res)                 # 平滑 logistic 校准曲线
+cal_plot_windowed(res)                 # 滑动窗口（避免箱边界人为效应）
+```
+
+三种曲线各有用途：**breaks** 对应传统论文图；**windowed** 受分箱数影响小；
+**logistic** 给出平滑趋势但假设 logit 线性。报告时图注写清用的是哪种。
+
+**方法 D：手写（任何模型、任何分组）**
+
+```r
+dat$p_hat  <- predict(model, type = "response")
+dat$p_bin  <- cut(dat$p_hat, breaks = seq(0, 1, by = 0.1), include.lowest = TRUE)
+
+dat |> group_by(p_bin) |>
+  summarise(n = n(), pred = mean(p_hat), obs = mean(event), .groups = "drop") |>
+  ggplot(aes(pred, obs, size = n)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_point() + coord_equal(xlim = c(0, 1), ylim = c(0, 1)) + theme_bw()
+```
+
+### 5.3 量化指标
+
+```r
+# Hosmer-Lemeshow：p > 0.05 表示无显著失拟（对分组数 g 敏感，仅作辅助）
+ResourceSelection::hoslem.test(test$event, phat_test, g = 10)
+```
+
+理想校准：**截距 ≈ 0，斜率 ≈ 1**（`rms::val.prob` 与 `riskRegression` 都会给出）。
+
+⚠️ **H-L 检验不应作为唯一校准证据**：它对 g 很敏感，且低检验力时"p>0.05"不等于校准好。**图 + 斜率/截距**才是主证据。
 
 ## 6. DCA 决策曲线（dcurves 全套能力）
 
@@ -235,7 +295,122 @@ dca(event ~ p_hat, data = dat, prevalence = 0.15)
 - 两条模型曲线比较：谁在上方谁更优，**只在临床合理阈值区间内比较**
 - 阈值区间要**事先说清**（如 10%–40%），不能事后选"我模型赢的那段"
 
-## 7. C-index / NRI / IDI
+## 6.5 C-index 的算法与陷阱
+
+**核心事实：logistic 模型的 C-statistic 就是 AUC，数值完全相同**；生存资料的 C-index 是
+Harrell's C，与时间依赖 AUC 不同（后者随 t 变化）。
+
+### 二分类：四种算法，结果应一致
+
+```r
+# A. rms：模型输出的 Rank Discrim. 下的 C
+fit_lrm <- lrm(event ~ ., data = dat)
+fit_lrm$stats["C"]
+
+# B. Hmisc
+Hmisc::somers2(predict(fit_lrm), dat$event)     # 返回 C 与 Dxy
+Hmisc::rcorr.cens(predict(fit_lrm), dat$event)  # 返回 C Index
+
+# C. ROCR
+ROCR::prediction(predict(fit_lrm), dat$event) |>
+  ROCR::performance("auc") |> (\(x) x@y.values[[1]])()
+
+# D. pROC
+pROC::roc(dat$event, predict(fit_lrm), quiet = TRUE)$auc
+```
+
+⚠️ **pROC 画图的坐标轴与 SPSS/教科书方向不同**——要得到传统 ROC 图，必须加
+`legacy.axes = TRUE`：
+
+```r
+plot(pROC::roc(dat$event, phat, legacy.axes = TRUE, print.auc = TRUE))
+```
+
+不加以会得到"横轴特异性、纵轴敏感度"的镜像图，审稿人一眼能看出。
+
+### 生存资料：Harrell's C
+
+```r
+cox <- coxph(Surv(time, event) ~ ., data = dat)
+summary(cox)$concordance      # 直接给 C 与 se(C)
+#    C      se(C)
+# 0.584   0.042
+```
+
+生存数据的 C 与 AUC **不等价**：C 用全随访期的风险排序，AUC 是特定时点的。
+
+### Dxy 与 C 的换算
+
+`C = 0.5 + Dxy/2`。`rms::validate()` 输出的是 Dxy，换算后才能与文献报告的 C 比较。
+
+## 7. NRI / IDI
+
+### 7.1 先明确它们回答什么
+
+- **NRI（净重分类改善）**：加上新标志物后，有多少人"正确地"被分到了更高/更低的风险层
+- **IDI（综合判别改善）**：预测概率在事件组与非事件组之间的分离度改善
+
+### 7.2 包的选择（关键差异）
+
+| 包 | NRI | IDI | 二分类 | 生存 | 机器学习 |
+|---|---|---|---|---|---|
+| **nricens** | ✅ | ❌ | ✅ | ✅ | ✅ |
+| PredictABEL | ✅ | ✅ | ✅ | ❌ | — |
+| survNRI | ✅ | — | ❌ | ✅ | — |
+| survIDINRI | ❌ | ✅ | ❌ | ✅ | — |
+
+**实用结论**：
+- 需要**同时算二分类和生存的 NRI** → `nricens` 是唯一选择
+- 要 IDI 且是 logistic → `PredictABEL` 一次给 NRI+IDI
+- `survNRI` 不在 CRAN，需 `devtools::install_github("mdbrown/survNRI")`
+
+### 7.3 代码
+
+```r
+# 二分类 NRI（nricens）
+nricens::nribin(
+  event = dat$event,
+  p.std = p_old,
+  p.new = p_new,
+  cut   = c(0.2, 0.5),      # 风险分层切点，需事先设定并说明
+  niter = 1000              # bootstrap
+)
+
+# 生存 NRI（nricens）
+nricens::nricens(
+  time = dat$time, event = dat$event,
+  mdl.std = cox_old, mdl.new = cox_new,
+  t0 = 2000,                # 评估时点
+  cut = c(0.2, 0.5), niter = 1000
+)
+```
+
+⚠️ **NRI/IDI 争议较大**：对切点敏感、容易夸大改善、缺少与临床决策的关联。
+报告 NRI 时应**同时给 DCA**，否则说服力有限。
+
+### 7.4 把生存数据转成"固定时点二分类"（做 NRI/ROC 常用）
+
+这是个高频需求：只想看 2000 天时的结局，但有删失。
+
+```r
+# 保留：随访超过 t0 的（无论结局）+ t0 前发生事件的
+# 排除：t0 前删失的（结局未知！）
+dat_bin <- dat |> filter(time > t0 | (time < t0 & event == 1)) |>
+  mutate(event_t0 = as.integer(time < t0 & event == 1))
+```
+
+**关键**：t0 前删失的人**必须排除**——你不知道他们到 t0 时是否发生了事件，
+留着会严重低估事件率。这一步做错，后面所有 ROC/NRI 都不可信。
+
+### 7.5 ROC 曲线的统计比较
+
+```r
+# 二分类：DeLong 检验
+pROC::roc.test(roc1, roc2, method = "delong")
+
+# 生存：timeROC 的曲线比较
+timeROC::compare(ROC1, ROC2)
+```
 
 ```r
 # C-index 比较两个模型

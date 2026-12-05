@@ -159,6 +159,55 @@ km$cumhaz          # 或 summary(km)$table 看各组
 
 **关键**：`Surv()` 变成三参数 `Surv(tstart, tstop, event)`，这才是时依分析的正确写法。
 
+### tmerge 的权威语义（读 survival 包帮助页确认）
+
+```r
+tmerge(data1, data2, id = id, ..., tstart = , tstop = , options = )
+```
+
+`data1` 是主数据集（提供每人一行），`data2` 的其余参数提供新增内容。**第一次调用定义结构，后续调用叠加变量**。
+
+四种操作：
+
+| 操作 | 含义 |
+|---|---|
+| `newname = tdc(y, x, init)` | 时依协变量：在时间 y 之后，x 的新值生效。`x` 缺省时，事件前为 0、事件后为 1 |
+| `newname = cumtdc(y, x, init)` | 累积计数（x 须为数值） |
+| `newname = event(y, x)` | 事件标记（0/1），对应生存结局 |
+| `newname = cumevent(y, x)` | 累积事件数 |
+
+输出自动新增 `tstart`、`tstop`、`id` 三列；可用 `options(idname=, tstartname=, tstopname=)` 改名。
+
+**默认 `tstart` 从 0 开始**——若事件时间 ≤ 0 会得到非法区间并报错。
+
+### ⚠️ 静默丢弃：最危险的陷阱
+
+`tmerge` 会把**时间窗之外**的记录直接丢掉，且**不报错**：
+
+| 类型 | 含义 |
+|---|---|
+| `early` | 新时间早于该受试者的第一个区间 |
+| `late` | 新时间晚于最后一个区间 |
+| `gap` | 落在区间的空隙里 |
+| `missid` | data2 的 id 在 data1 里找不到 |
+
+只有 `within` 会被正常使用。**跑完必须查计数**：
+
+```r
+out <- tmerge(...)
+attr(out, "tcount")     # 看各类型的条数；early/late/gap/missid 应接近 0
+```
+
+`missid` 不为 0 通常意味着 ID 类型不一致（因子 vs 字符 vs 数值）或前后空格。
+
+### `na.rm` 的默认行为
+
+默认 `na.rm = TRUE`：data2 中某行变量缺失时**忽略该行**，即沿用上一次的非缺失值
+（"carry forward"）。若你想让缺失真实地产生 NA，需显式 `na.rm = FALSE`。
+
+`options(delay = )` 可让时依变量的新值延迟生效（如药物需要洗脱期），细节见
+`?tmerge` 与 survival 包的时依变量 vignette。
+
 ## 中位随访时间怎么报
 
 - 用**反向 KM 法**（把"删失"当事件）比简单取平均更严谨

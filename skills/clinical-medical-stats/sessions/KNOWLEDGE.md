@@ -16,6 +16,11 @@
 | 多重插补 m 的常用值 | 20（缺失比例高时 m ≥ 缺失百分比） | FIMD / batch01 |
 | MICE 迭代次数 maxit | 10 通常足够；需看收敛图 | batch01 |
 | 校准斜率合格区间 | 截距 ≈ 0，斜率 ≈ 1 | batch01 |
+| C-index 与 Dxy 的换算 | **C = 0.5 + Dxy/2** | batch03 |
+| logistic 的 C-statistic | **就是 AUC**，数值完全相同 | 阿越 ch25 |
+| 生存 C-index | Harrell's C，与时间依赖 AUC **不相等** | 同上 |
+| 生存数据转固定时点二分类 | t0 前删失者**必须排除**（结局未知） | 阿越 ch27 ★ |
+| 校准曲线本质 | **分箱后"平均预测概率 vs 实际事件率"散点** | 阿越 ch29 ★ |
 | **20:1 规则**（预测模型免验证门槛） | 有效样本量 ÷ **考察过的预测项数** > 20 | Harrell 清单 / batch02 |
 | 20:1 的分子 | 连续结局=人数；生存=**事件数**；二分类=**事件与非事件的较小者** | 同上 |
 | 20:1 的分母 | 含非线性项、交互项、试过的变换、试过的切点、被剔除变量 | 同上 ★易错 |
@@ -66,6 +71,11 @@
 | `gtsummary` 分层 | 官方标注仍在开发中，不能指望 `tbl_strata` 做复杂分层 | Epi Handbook ch19 |
 | `replace_na()` 对因子 | 直接加新值会 `invalid factor level` → 先 `fct_expand()` | Epi Handbook ch47 |
 | `scale_fill_manual()` | 色数 < 因子水平数 → "Insufficient values in manual scale" | Epi Handbook ch47 |
+| `pROC::plot.roc()` | 默认坐标轴与 SPSS/教科书**方向相反**，需 `legacy.axes = TRUE` | 阿越 ch25 ★ |
+| `summary(coxph)$concordance` | 直接给 C 与 se(C)，无需另算 | 阿越 ch25 |
+| `tmerge()` | 时间窗外记录**静默丢弃**；必须查 `attr(out,"tcount")` | survival 帮助页 ★ |
+| `tmerge()` 默认 | `tstart` 从 0 起；事件时间 ≤0 会报非法区间 | 同上 |
+| `tmerge()` 的 `na.rm` | 默认 TRUE = 沿用上次非缺失值（carry forward） | 同上 |
 | `mice()` 的 predictorMatrix | **不校验编码**：方法不认识的码被静默忽略/误读，不报错 | mice 文档 / batch02 ★ |
 | `mice` 多层编码 | `-2`=聚类，`1`=固定效应，`2`=固定+随机；**不同包含义不同** | 同上 |
 | `as.integer()` 字符型 | 直接转会得 NA → 必须 `as.integer(factor(x))` | 同上 |
@@ -166,6 +176,32 @@ tbl_regression(fit, exponentiate = TRUE) |>
 | 直接标注类别，少用图例 | Harrell |
 | 多面板图 > 一图多色 | Harrell |
 | 连续变量保持连续，别为画图而分组 | Harrell |
+
+## J · 预测模型评价工具选型
+
+| 需求 | 工具 | 备注 |
+|---|---|---|
+| 校准·内部 bootstrap | `rms::calibrate(fit, method="boot", B=500)` | 最经典 |
+| 校准·外部验证集 | `rms::val.prob(phat, y)` | 一次给多项指标 |
+| 校准·训练+测试带 CI | `riskRegression::Score()` + `plotCalibration()` | 可出 AUC/Brier |
+| 校准·任意模型、ggplot2 风格 | `probably::cal_plot_breaks/logistic/windowed` | 作者当前推荐 |
+| C-index·logistic | `pROC` / `ROCR` / `Hmisc::somers2` / `lrm$stats["C"]` | 四者结果应一致 |
+| C-index·Cox | `summary(cox)$concordance` | 最简 |
+| NRI·二分类+生存 | `nricens` | **唯一两者都支持** |
+| NRI+IDI·logistic | `PredictABEL` | 一次给两个 |
+| IDI·生存 | `survIDINRI` | — |
+| ROC 比较·二分类 | `pROC::roc.test(method="delong")` | DeLong 检验 |
+| ROC 比较·生存 | `timeROC::compare()` | — |
+
+## K · 校准曲线的三种画法（probably）
+
+| 函数 | 方法 | 特点 |
+|---|---|---|
+| `cal_plot_breaks(num_breaks=)` | 等宽分箱的平均 | 传统论文图；对分箱数敏感 |
+| `cal_plot_windowed()` | 滑动窗口 | 受分箱数影响小 |
+| `cal_plot_logistic()` | 平滑 logistic | 假设 logit 线性 |
+
+图注必须写清用的是哪一种，否则读者无法判断。
 
 ## G · 待验证 / 存疑
 

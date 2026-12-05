@@ -90,3 +90,52 @@ cat("事件数:", sum(dat$event), " 候选变量:", 5,
 cat("EPV ≥ 10 ?", sum(dat$event) / 5 >= 10, "\n")
 
 message("预测模型分析完成，图已存 output/figures/")
+
+# ============================================================
+# 附加：手工校准曲线（不依赖 rms，任何模型可用）
+# 原理：校准曲线 = 预测概率分箱后，"平均预测概率 vs 实际事件率"的散点
+# ============================================================
+manual_calibration <- function(dat, p_hat, y, bins = 10) {
+  stopifnot(length(p_hat) == nrow(dat), length(y) == nrow(dat))
+  brk <- seq(0, 1, length.out = bins + 1)
+  d <- tibble::tibble(
+    p   = p_hat,
+    y   = y,
+    bin = cut(p, breaks = brk, include.lowest = TRUE)
+  )
+  d |>
+    dplyr::group_by(bin) |>
+    dplyr::summarise(
+      n     = dplyr::n(),
+      pred  = mean(p),
+      obs   = mean(y),
+      .groups = "drop"
+    )
+}
+
+cal_dat <- manual_calibration(dat, dat$p_hat, dat$event, bins = 10)
+print(cal_dat)
+
+p_cal <- ggplot(cal_dat, aes(x = pred, y = obs)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey55") +
+  geom_line(colour = "steelblue") +
+  geom_point(aes(size = n), colour = "steelblue") +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  theme_bw() +
+  labs(x = "预测概率", y = "实际事件率", size = "例数",
+       title = "校准曲线（10 等宽分箱）",
+       caption = "虚线为理想校准线 y = x")
+ggsave("output/figures/calibration_manual.png", p_cal, width = 5, height = 5, dpi = 300)
+
+# 校准斜率：把 obs 对 pred 回归，理想斜率=1、截距=0
+cal_lm <- lm(obs ~ pred, data = cal_dat, weights = n)
+cat("校准截距:", round(coef(cal_lm)[1], 3),
+    " 校准斜率:", round(coef(cal_lm)[2], 3), "\n")
+
+# 其他三种实现（需额外包，按需启用）：
+# rms:            cal <- calibrate(fit, method = "boot", B = 500); plot(cal)
+# 外部验证:       rms::val.prob(phat_test, y_test)
+# riskRegression: Score(...) + plotCalibration()
+# tidymodels:     probably::cal_plot_breaks(res, num_breaks = 9)
+#                 probably::cal_plot_logistic(res)
+#                 probably::cal_plot_windowed(res)

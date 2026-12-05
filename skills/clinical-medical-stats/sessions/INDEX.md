@@ -14,7 +14,8 @@
 | **已学 ☑** | **13** |
 | 剩余 | 386 |
 
-进度：**13/399**（3.3%）
+进度：**13/399**（3.3% 全量）
+有效进度：**13/~130**（T1–T3 需真正学习的项，≈10%；其余为 T4 索引档，不作深读）
 
 ## 学习策略（分层，不平均用力）
 
@@ -25,26 +26,28 @@
 | **T3 浏览** | 通用 R 能力（R4DS、工程） | ~55 | 目录 + 抽查一章 |
 | **T4 免读** | 生态门户、期刊、其他语种译本、非临床领域 | ~270 | 标 `—`，仅作索引 |
 
+> **工具经验**：CRAN 上的 vignette 链接常 404；**本机装好的包，`?函数名` 帮助页才是最权威的文档源**。
+
 ### 批次记录
 
 | 批次 | 重点 | 状态 |
 |---|---|---|
 | batch01 | Epi Handbook、阿越两本、dcurves、gtsummary | ✅ |
 | batch02 | Health Data Science、Harrell 自查清单、finalfit、mice | ✅ |
-| batch03 | 阿越预测模型书 20–33 章、rms 文档、survival tmerge | 待做 |
-| batch04 | FIMD、因果推断、Meta 分析 | 待做 |
-| batch05 | R4DS 各章、Advanced R | 待做 |
+| batch03 | 阿越预测模型 ch23/25/27/29、survival tmerge | ✅ |
+| batch04 | FIMD 多重插补、因果推断（What If/Mixtape）、Meta 分析 | 待做 |
+| batch05 | R4DS 各章、Advanced R、工程类 | 待做 |
 | batch06+ | T3/T4 批量归档 | 待做 |
 
 ## 教材 B
 
 | ID | 名称 | 状态 | 备注 |
 |----|------|------|------|
-| B001 | Biostatistics for Biomedical Research | ☑ | 结构 + 顺链精读 Harrell 自查清单 |
+| B001 | Biostatistics for Biomedical Research | ☑ | 结构 + Harrell 自查清单精读 |
 | B002 | Epidemiologist R Handbook ⭐ | ☑ | 31 章结构 + 5 章精读 |
 | B003 | R语言实战医学统计 ⭐ | ☑ | 44 章结构 + 编码/RCS/表1/logistic |
-| B004 | R语言实战临床预测模型 ⭐ | ☑ | 43 章结构 |
-| B005 | R for Health Data Science ⭐ | ☑ | 全书结构 + 二分/ finalfit 章 |
+| B004 | R语言实战临床预测模型 ⭐ | ☑ | 43 章结构 + 校准/C-index/NRI/ROC比较 4 章精读 |
+| B005 | R for Health Data Science ⭐ | ☑ | 全书结构 + 二分/finalfit 章 |
 | B006 | Handbook of Biological Statistics | ☐ |  |
 | B007 | R for Epidemiology | ☐ |  |
 | B008 | Practical Statistics for Medical Research | ☐ |  |
@@ -374,7 +377,7 @@
 | P134 | `riskRegression` | ☐ |  |
 | P135 | `rjags` | ☐ |  |
 | P136 | `rmda` | ☐ |  |
-| P137 | `rms` | ☑ | 结构 + 顺链精读 Harrell 自查清单（同项目） |
+| P137 | `rms` | ☑ | 结构 + Harrell 自查清单精读（同项目） |
 | P138 | `rpart` | ☐ |  |
 | P139 | `rsample` | ☐ |  |
 | P140 | `rstanarm` | ☐ |  |
