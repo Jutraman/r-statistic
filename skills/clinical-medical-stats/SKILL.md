@@ -31,6 +31,7 @@
 | 代码风格与工程质量 | `references/10-style-quality.md` |
 | **分类变量编码（哑变量/偏差/多项式）** | `references/11-encoding-contrasts.md` |
 | **因果推断 / 倾向性评分（PSM、IPTW、重叠加权）** | `references/12-causal-inference.md` |
+| **Meta 分析（合并/异质性/预测区间）** | `references/13-meta-analysis.md` |
 | 找书 / 找包 / 找视频 | `catalog/books.md`、`catalog/packages.md`、`catalog/videos.md` |
 
 ## 核心决策树（先定方法，再写代码）
@@ -118,6 +119,7 @@
 06-report.qmd    Quarto 报告，图表自动生成      → templates/06-report.qmd
 07-contrasts.R   分类变量编码对比（看清系数含义） → templates/07-contrasts.R
 08-causal.R      DAG 定调整集 → PS 估计 → 平衡诊断 → 08-causal.R
+09-meta.R        Meta 合并 + 异质性 + 预测区间 + 森林图 → 09-meta.R
 ```
 
 每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。

@@ -162,6 +162,21 @@ tbl_regression(fit, exponentiate = TRUE) |>
   bold_p(t = 0.05) |> bold_labels()
 ```
 
+## O · Meta 分析（batch06 实测）
+
+| 事实 | 内容 |
+|---|---|
+| `meta` 9.0 默认 τ² 估计 | **REML**（不是老的 DL） |
+| `meta` 9.0 术语 | 用 **common effect** 取代 "fixed effect" |
+| `hakn = TRUE` | **已废弃**，改用 `method.random.ci = "HK"` |
+| `prediction` 默认 | **FALSE**，需显式开启 |
+| HK 修正效果（5 研究） | CI 0.941–1.264 → **0.886–1.343**（变宽=更保守） |
+| 异质性分级 | I² 25% 低 / 50% 中 / **75% 高** |
+| 实测：低异质 | I²=8.6%，CI 0.96–1.25 vs **PI 0.93–1.28** |
+| 实测：高异质 | I²=86.1%，CI 0.81–2.05 vs **PI 0.28–5.86**（宽 6 倍） |
+| 漏斗图/Egger | **需 ≥10 项研究**，否则假阳性 |
+| Meta 回归 | 每协变量**需 ≥10 项研究** |
+
 ## M · DAG 与调整集（batch05）
 
 | 事实 | 内容 |
