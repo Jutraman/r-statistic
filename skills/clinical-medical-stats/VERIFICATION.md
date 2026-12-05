@@ -53,6 +53,31 @@
 | `05-prediction.R` | ✅ | `lrm` + Bootstrap 校正 C-index + 校准曲线 + 列线图 + DCA + Cox 列线图 | 5 张图 |
 | `06-report.qmd` | ⚠️ 部分 | **qmd 内 R 代码块全部执行通过**；但本机未装 Quarto CLI，**整篇渲染未验证** | — |
 
+### 补充：全量模板复测（批次 05）
+
+在 R 4.6.1 上装齐 `rms` / `pROC` / `dcurves` / `flextable` / `naniar` /
+`janitor` / `ResourceSelection` / `broom.helpers` / `parameters` 后，
+**7 个模板全部端到端通过**，产出 10 个文件（8 图 + 2 表）：
+
+```
+✅ 00-setup.R   ✅ 01-clean.R    ✅ 02-table1.R
+✅ 03-regression.R  ✅ 04-survival.R  ✅ 05-prediction.R  ✅ 07-contrasts.R
+```
+
+关键数值（pbc 数据，证明代码真的算出了合理结果）：
+
+| 指标 | 值 |
+|---|---|
+| 表观 C-index | 0.826 |
+| Bootstrap(200) 校正 Dxy / C-index | 0.618 / 0.809 |
+| AUC (95% CI) | 0.826 (0.785–0.867) |
+| EPV（157 事件 / 5 变量） | 31.4 |
+| 手工校准 截距 / 斜率 | −0.003 / 1.008 |
+
+**又抓出 3 个隐式依赖**（不装到中途才报错，极影响体验）：`ResourceSelection`（H-L 检验）、
+`broom.helpers ≥ 1.20.0` 与 `parameters`（gtsummary 的 `add_global_p` 后端）。
+已全部写入 `templates/00-setup.R`。
+
 ### 实测中发现并修复的真实 bug（这些是模板可用的证据）
 
 | # | 问题 | 根因 | 修复 |

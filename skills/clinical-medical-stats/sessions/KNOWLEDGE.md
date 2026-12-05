@@ -67,6 +67,8 @@
 | `contr.poly(k)` | 有序因子默认；用于线性/二次/三次**趋势检验** | 阿越 ch13 |
 | `MASS::select` | 加载 MASS 后**掩盖** `dplyr::select` → `unused argument` 报错 | Epi Handbook ch47 |
 | `dcurves::dca()` | 公式右侧必须是**预测概率(0–1)**，填原始协变量会报 "must be between 0 and 1" | batch01（实测） |
+| `gtsummary::add_global_p()` | 需 **`broom.helpers ≥ 1.20.0` + `parameters`**，否则报 anova_fun 错误 | batch05 实测 |
+| `hoslem.test()` | 需 **`ResourceSelection`** 包 | batch05 实测 |
 | `dcurves::dca()` 生存版 | `dca(Surv(t,e) ~ pred, time = 1.5)`；竞争风险结局须为因子，**最低水平必须叫 `"censor"`** | dcurves 文档 |
 | `survival::pbc` | 新版把 `futime` 改名 `time` | batch01（实测） |
 | `survfit` 对象 | 含 `cumhaz` 元素，累积风险可直接取 | Epi Handbook ch27 |
@@ -159,6 +161,33 @@ tbl_regression(fit, exponentiate = TRUE) |>
   add_global_p() |> add_vif() |> add_q() |> add_glance_source_note() |>
   bold_p(t = 0.05) |> bold_labels()
 ```
+
+## M · DAG 与调整集（batch05）
+
+| 事实 | 内容 |
+|---|---|
+| **碰撞点绝不能调整** | 调整会打开虚假路径，比不调整更糟 |
+| 临床常见碰撞点 | 住院、是否做某检查、是否完成随访（失访） |
+| 中介变量 | 暴露之后、结局之前；调整 = 直接效应，非总效应 |
+| `adjustmentSets(g, exposure=, outcome=)` | 返回最小充分调整集 |
+| `isAdjustmentSet(g, set, exposure=, outcome=)` | 验证某集合是否合法，返回 TRUE/FALSE |
+| `impliedConditionalIndependencies(g)` | DAG 蕴含的独立关系，可用于检验 DAG 是否可信 |
+| dagitty 实测版本 | 0.3.4 |
+
+## N · 模板实测基准值（pbc 数据，可作回归测试基线）
+
+| 指标 | 值 | 来源模板 |
+|---|---|---|
+| 表观 C-index（lrm） | 0.826 | 05 |
+| AUC（pROC） | 0.826（95% CI 0.785–0.867） | 05 |
+| Bootstrap(200) 校正 C-index | 0.809 | 05 |
+| 手工校准 截距 / 斜率 | −0.003 / 1.008 | 05 |
+| EPV | 31.4（157 事件 / 5 变量） | 05 |
+| 最小充分调整集（示例 DAG） | {age, album, bili, sex} | 08 |
+| IPTW 权重范围 | 1.37–3.23 | 08 |
+| 重叠加权范围 | 0.27–0.69 | 08 |
+
+> **"logistic 的 C-index = AUC"在实测中得到数值印证**（两者都是 0.826）。
 
 ## H · 术语纠正（稿件硬伤）
 

@@ -32,7 +32,7 @@
 
 | # | 书名 | 链接 |
 |---|------|------|
-| 14 | Doing Meta-Analysis with R | <https://bookdown.org/MathiasHarrer/Doing_Meta_Analysis_in_R/> |
+| 14 | Doing Meta-Analysis with R | <https://doing-meta.guide/> |
 | 15 | Causal Inference The Mixtape | <https://mixtape.scunning.com/> |
 | 16 | Causal Inference What If | <https://miguelhernan.org/whatifbook> |
 | 17 | The Effect | <https://theeffectbook.net/> |

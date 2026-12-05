@@ -68,7 +68,12 @@
 ### 3. 数据是观察性的，怎么做混杂控制？
 
 ```
-你要估什么效应？
+第一步：画 DAG（dagitty），让图决定"该调整什么"
+  ├── adjustmentSets() 给出最小充分调整集
+  ├── isAdjustmentSet() 验证你的方案
+  └── 绝不能调整：碰撞点（住院/检查/失访）、暴露后的中介
+
+第二步：你要估什么效应？
 ├── 只是想"调整后的关联" ──────────→ 多因素回归（把混杂放进模型）
 ├── 想估"处理效应"，且已测量混杂齐全 ─→ 倾向性评分
 │   ├── 样本量充足、要直观展示平衡 ──→ PSM（MatchIt + cobalt）
@@ -112,6 +117,7 @@
 05-prediction.R  列线图 + ROC + 校准 + DCA     → templates/05-prediction.R
 06-report.qmd    Quarto 报告，图表自动生成      → templates/06-report.qmd
 07-contrasts.R   分类变量编码对比（看清系数含义） → templates/07-contrasts.R
+08-causal.R      DAG 定调整集 → PS 估计 → 平衡诊断 → 08-causal.R
 ```
 
 每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。

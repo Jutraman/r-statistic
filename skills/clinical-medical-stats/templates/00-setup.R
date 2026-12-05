@@ -13,7 +13,12 @@ pkgs <- c(
   "rms",         # 列线图 / 校准 / C-index
   "mice",        # 多重插补
   "naniar",      # 缺失值探查
-  "emmeans"      # 事后比较 / 边际均值
+  "emmeans",     # 事后比较 / 边际均值
+  # —— 以下为实测中发现"不装就会在中途报错"的隐式依赖 ——
+  "ResourceSelection",  # Hosmer-Lemeshow 检验（03 用到）
+  "broom.helpers",      # gtsummary 的 add_global_p 依赖（>= 1.20.0）
+  "parameters",         # gtsummary add_global_p 的 anova 后端
+  "dagitty"             # DAG 调整集计算（references/12）
 )
 
 new_pkgs <- setdiff(pkgs, rownames(installed.packages()))

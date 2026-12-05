@@ -1,11 +1,11 @@
 # 开源 R 项目与包索引
 
-> **共 189 项**，全部于 2026-12-06 实测可访问（HTTP 200）。
+> **共 191 项**，全部于 2026-12-06 实测可访问（HTTP 200）。
 
 > CRAN 包通过官方包页验证；官网链接为项目主页/文档站。
 
 
-## CRAN 包（177）
+## CRAN 包（179）
 
 | # | 包名 | CRAN 页面 | 一句话用途 |
 |---|------|-----------|------------|
@@ -186,6 +186,8 @@
 | 175 | `xgboost` | <https://cran.r-project.org/web/packages/xgboost/index.html> | 梯度提升 |
 | 176 | `xtable` | <https://cran.r-project.org/web/packages/xtable/index.html> | LaTeX/HTML 表 |
 | 177 | `yardstick` | <https://cran.r-project.org/web/packages/yardstick/index.html> | 模型评价指标 |
+| 178 | `dagitty` | <https://cran.r-project.org/web/packages/dagitty/index.html> | DAG 绘制与调整集计算 |
+| 179 | `PredictABEL` | <https://cran.r-project.org/web/packages/PredictABEL/index.html> | 二分类 NRI + IDI |
 
 ## 项目官网与生态入口（12）
 

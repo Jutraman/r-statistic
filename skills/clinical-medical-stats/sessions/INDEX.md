@@ -1,6 +1,6 @@
 # 学习进度索引
 
-> **外部记忆**：记录 405 项资源的学习状态，避免上下文丢失导致重复学习或遗漏。
+> **外部记忆**：记录 407 项资源的学习状态，避免上下文丢失导致重复学习或遗漏。
 > 状态：`☐` 未学 ｜ `◐` 已读结构 ｜ `☑` 已学且有落地产出
 > 批次详情见 `YYYY-MM-DD_batchNN.md`；蒸馏知识见 `KNOWLEDGE.md`。
 
@@ -9,20 +9,20 @@
 | 项 | 数量 |
 |---|---|
 | 教材 B | 199 |
-| 项目 P | 189 |
+| 项目 P | 191 |
 | 视频 V | 17 |
-| **已学 ☑** | **14** |
-| 剩余 | 391 |
+| **已学 ☑** | **15** |
+| 剩余 | 392 |
 
-进度：**14/405**（3.5% 全量）
-有效进度：**14/~132**（T1–T3 需真正学习的项，≈11%；其余 ~270 为 T4 索引档）
+进度：**15/407**（3.7% 全量）
+有效进度：**15/~134**（T1–T3 需真正学习的项，≈11%；其余 ~270 为 T4 索引档）
 
-## 学习策略（分层，不平均用力）
+## 学习策略
 
 | 档 | 内容 | 数量（估） | 处理方式 |
 |---|---|---|---|
 | **T1 精读** | 临床统计核心书 + 核心包文档 | ~37 | 结构 + 关键章 + 代码块 |
-| **T2 选读** | 方法学深化（插补/因果/Meta/预测模型） | ~40 | 只读相关章 |
+| **T2 选读** | 方法学深化（插补/因果/Meta/预测模型） | ~42 | 只读相关章 |
 | **T3 浏览** | 通用 R 能力（R4DS、工程） | ~55 | 目录 + 抽查一章 |
 | **T4 免读** | 生态门户、期刊、其他语种译本、非临床领域 | ~270 | 标 `—`，仅作索引 |
 
@@ -34,10 +34,10 @@
 |---|---|---|
 | batch01 | Epi Handbook、阿越两本、dcurves、gtsummary | ✅ |
 | batch02 | Health Data Science、Harrell 自查清单、finalfit、mice | ✅ |
-| batch03 | 阿越预测模型 ch23/25/27/29、survival tmerge | ✅ |
-| batch04 | FIMD、阿越 PSM/PSW；**发现并修复 catalog 漏收 RMS/FIMD 的缺陷** | ✅ |
-| batch05 | 因果推断 What If（DAG）、Meta 分析、rms 实测 | 待做 |
-| batch06+ | T3/T4 批量归档 | 待做 |
+| batch03 | 阿越预测模型 4 章、survival tmerge | ✅ |
+| batch04 | FIMD、阿越 PSM/PSW；修复 catalog 漏收 RMS/FIMD | ✅ |
+| batch05 | dagitty DAG、全模板端到端跑通 7/7、补收 dagitty/PredictABEL | ✅ |
+| batch06 | Meta 分析、T3/T4 批量归档 | 待做 |
 
 ## 教材 B
 
@@ -53,8 +53,8 @@
 | B008 | Practical Statistics for Medical Research | ☐ |  |
 | B009 | 📄 Analysis of Epidemiological Data Using R and Epicalc — | ☐ |  |
 | B010 | 📄 Is R Suitable Enough for Biostatisticians? — Adrian Ol | ☐ |  |
-| B011 | Regression Modeling Strategies (RMS) ⭐ — Frank Harrell（预 | ☑ | 结构（批次04 补收录） |
-| B012 | Flexible Imputation of Missing Data (FIMD) ⭐ — Stef van  | ☑ | ch2.7 何时不用 MI + ch2.8 m 取值 |
+| B011 | Regression Modeling Strategies (RMS) ⭐ — Frank Harrell（预 | ☑ | 结构；模板端到端实测通过 |
+| B012 | Flexible Imputation of Missing Data (FIMD) ⭐ — Stef van  | ☑ | ch2.7/2.8 |
 | B013 | Analysis of Survival Data | ☐ |  |
 | B014 | Doing Meta-Analysis with R | ☐ |  |
 | B015 | Causal Inference The Mixtape | ☐ |  |
@@ -424,18 +424,20 @@
 | P175 | `xgboost` | ☐ |  |
 | P176 | `xtable` | ☐ |  |
 | P177 | `yardstick` | ☐ |  |
-| P178 | ComplexHeatmap(Bioconductor) | ☐ |  |
-| P179 | INLA | ☐ |  |
-| P180 | mlr3 官方 | ☐ |  |
-| P181 | tidymodels 官网 | ☐ |  |
-| P182 | tidyverse 官网 | ☐ |  |
-| P183 | gtsummary 官网 | ☑ | tbl_regression add_* |
-| P184 | survival 官网 | ☐ |  |
-| P185 | pROC 官网 | ☐ |  |
-| P186 | mice 官网 | ☑ | overview + predictor-codes |
-| P187 | MatchIt 官网 | ☐ |  |
-| P188 | metafor 官网 | ☐ |  |
-| P189 | dcurves 官网 | ☑ | DCA 全能力 |
+| P178 | `dagitty` | ☑ | DAG API 实测（调整集/碰撞点） |
+| P179 | `PredictABEL` | ☐ |  |
+| P180 | ComplexHeatmap(Bioconductor) | ☐ |  |
+| P181 | INLA | ☐ |  |
+| P182 | mlr3 官方 | ☐ |  |
+| P183 | tidymodels 官网 | ☐ |  |
+| P184 | tidyverse 官网 | ☐ |  |
+| P185 | gtsummary 官网 | ☑ | tbl_regression add_* |
+| P186 | survival 官网 | ☐ |  |
+| P187 | pROC 官网 | ☐ |  |
+| P188 | mice 官网 | ☑ | overview + predictor-codes |
+| P189 | MatchIt 官网 | ☐ |  |
+| P190 | metafor 官网 | ☐ |  |
+| P191 | dcurves 官网 | ☑ | DCA 全能力 |
 
 ## 视频 V
 
