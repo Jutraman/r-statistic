@@ -174,6 +174,8 @@ sessions/
 └── YYYY-MM-DD_batchNN.md     # 每批的学习记录：增量知识 + 落地位置
 ```
 
+**先读 `COMPLETENESS.md`**——它说清了本 skill 覆盖什么、不覆盖什么、验证到什么程度。
+
 `KNOWLEDGE.md` 是**性价比最高的文件**——里面全是"踩过才知道"的硬事实
 （`glm` 删 NA 导致长度不匹配、`MASS::select` 掩盖 `dplyr::select` 等）。
 新人上手先读它，能省掉大量试错。
