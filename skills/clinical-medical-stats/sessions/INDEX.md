@@ -20,9 +20,9 @@
 
 | 指标 | 值 |
 |---|---|
-| 已学（有落地产出） | **7** |
-| 教材有效进度 | **7/89** ≈ 8% |
-| 已完成批次 | 6 |
+| 已学（有落地产出） | **8** |
+| 教材有效进度 | **8/89** ≈ 9% |
+| 已完成批次 | 7 |
 
 ### 批次记录
 
@@ -34,6 +34,7 @@
 | batch04 | FIMD、阿越 PSM/PSW；修复 catalog 漏收 RMS/FIMD | ✅ |
 | batch05 | dagitty DAG、全模板端到端跑通 7/7 | ✅ |
 | batch06 | meta 包实测、T1–T4 分层归档 | ✅ |
+| batch07 | The Effect 因果路径、Epi 标准化率、技能包可移植化 | ✅ |
 
 ## T1 · 临床核心（9）
 
@@ -60,7 +61,7 @@
 | B014 | Doing Meta-Analysis with R | `T2` | ☐ |  |
 | B015 | Causal Inference The Mixtape | `T2` | ☐ |  |
 | B016 | Causal Inference What If | `T2` | ☐ |  |
-| B017 | The Effect | `T2` | ☐ |  |
+| B017 | The Effect | `T2` | ☑ | ch8 因果路径精读（好/坏路径、碰撞点是路径属性） |
 | B018 | Tidy Modeling with R ⭐ | `T2` | ☐ |  |
 | B021 | An Introduction to Statistical Learning | `T2` | ☐ |  |
 | B022 | Hands-On Machine Learning with R | `T2` | ☐ |  |
