@@ -162,6 +162,22 @@ tbl_regression(fit, exponentiate = TRUE) |>
   bold_p(t = 0.05) |> bold_labels()
 ```
 
+## Q · 诊断试验（batch08 实测）
+
+| 事实 | 内容 |
+|---|---|
+| **不依赖患病率的指标** | Se、Sp、**LR+、LR−** ← 可跨人群迁移 |
+| **依赖患病率的指标** | **PPV、NPV** ← 不能跨人群套用 |
+| 实测（Se .9/Sp .95） | 患病率 0.5% → PPV **0.083**；50% → PPV 0.947；LR+ 恒 ≈18 |
+| `epi.tests()` 表布局 | **行=检验结果，列=疾病状态**；`matrix(c(TP,FP,FN,TN), byrow=TRUE)` |
+| 写反的后果 | 灵敏度与特异度互换 |
+| `epi.tests()` 返回字段 | 短码：`se`/`sp`/`pv.pos`/`pv.neg`/`lr.pos`/`lr.neg`/`diag.ac`/`diag.or`/`nndx`/`youden` |
+| CI 方法 | `exact`(默认)/`wilson`/`agresti`/`clopper-pearson`/`jeffreys` |
+| 病例对照设计的限制 | 患病率被人为设定 → **PPV/NPV 不可用**，Se/Sp/LR 仍有效 |
+| 配对比较 | 同一批样本比两个检验用 **McNemar**，不是卡方 |
+| AUC 比较 | `pROC::roc.test(method="delong")` |
+| 约登指数 | Se + Sp − 1，`coords(roc, "best")` 默认按此选点 |
+
 ## P · 标准化率（batch07）
 
 | 事实 | 内容 |

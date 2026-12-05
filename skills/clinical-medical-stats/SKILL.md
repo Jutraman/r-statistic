@@ -38,6 +38,7 @@ license: 内容为原创整理，引用资源版权归原作者
 | **分类变量编码（哑变量/偏差/多项式）** | `references/11-encoding-contrasts.md` |
 | **因果推断 / 倾向性评分（PSM、IPTW、重叠加权）** | `references/12-causal-inference.md` |
 | **Meta 分析（合并/异质性/预测区间）** | `references/13-meta-analysis.md` |
+| **诊断试验准确性（Se/Sp/PPV/NPV/LR）** | `references/14-diagnostic-accuracy.md` |
 | 找书 / 找包 / 找视频 | `catalog/books.md`、`catalog/packages.md`、`catalog/videos.md` |
 
 ## 核心决策树（先定方法，再写代码）
@@ -126,6 +127,7 @@ license: 内容为原创整理，引用资源版权归原作者
 07-contrasts.R   分类变量编码对比（看清系数含义） → templates/07-contrasts.R
 08-causal.R      DAG 定调整集 → PS 估计 → 平衡诊断 → 08-causal.R
 09-meta.R        Meta 合并 + 异质性 + 预测区间 + 森林图 → 09-meta.R
+10-diagnostic.R  诊断准确性 + 患病率影响 + ROC 切点 → 10-diagnostic.R
 ```
 
 每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。
