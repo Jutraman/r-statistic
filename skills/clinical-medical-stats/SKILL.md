@@ -1,0 +1,145 @@
+# 临床医学统计 · R 技能包（Clinical Medical Statistics in R）
+
+> 版本 v1.0 · 2026-12-06 · 面向：临床医生 / 医学科研人员 / 医学数据科学初学者
+> 定位：把「一份临床数据」变成「一篇能过审稿的统计结果」的**可复用方法论 + 可运行代码**
+
+## 这个技能解决什么问题
+
+临床科研里最常见的失败不是不会写代码，而是**方法选错**：该用 Cox 的用了 logistic、连续变量硬切成两组、缺失值直接删、多组比较不做校正、模型没做校准就报 C-index。审稿人一眼看穿，返修甚至拒稿。
+
+本技能把这条链路固化成可检查的流程：
+
+```
+数据 → 清洗编码 → 描述/表1 → 方法选择 → 建模 → 内部验证 → 报告
+        ↓                                      ↓
+     缺失处理                            校准/区分度/DCA
+```
+
+## 何时使用
+
+| 场景 | 入口 |
+|---|---|
+| 拿到一份临床数据，不知从哪下手 | `references/01-workflow-engineering.md` |
+| 数据要清洗、变量要编码、宽表要转长表 | `references/02-data-prep.md` |
+| 要出基线表（Table 1）投稿 | `references/03-table1-baseline.md` |
+| 不确定该用 t 检验还是秩和、卡方还是 Fisher | `references/04-descriptive-inference.md` |
+| 做 logistic / 线性 / 有序回归 | `references/05-regression.md` |
+| 有随访时间与结局（含竞争事件） | `references/06-survival.md` |
+| 建临床预测模型（列线图/ROC/校准/DCA） | `references/07-prediction-model.md` |
+| 有缺失值、要做敏感性分析 | `references/08-missing-sensitivity.md` |
+| 要写方法学段落、按 STROBE/TRIPOD 报告 | `references/09-reporting-standards.md` |
+| 代码风格与工程质量 | `references/10-style-quality.md` |
+| 找书 / 找包 / 找视频 | `catalog/books.md`、`catalog/packages.md`、`catalog/videos.md` |
+
+## 核心决策树（先定方法，再写代码）
+
+### 1. 结局变量是什么类型？
+
+```
+结局
+├── 连续变量 ──────────────→ 线性回归 / 混合模型（纵向）
+├── 二分类 ────────────────→ logistic 回归
+│   └── 有随访时间 + 删失 ──→ Cox 或 logistic（按时点）★ 见下
+├── 有序多分类 ────────────→ 有序 logistic（比例优势）
+├── 无序多分类 ────────────→ 多项 logistic
+├── 计数 / 率 ─────────────→ Poisson / 负二项（过离散时）
+├── 生存时间（事件+时间）──→ Cox 比例风险
+│   ├── 竞争事件存在 ──────→ Fine-Gray 或 cause-specific Cox
+│   ├── PH 假设不成立 ─────→ 分层 Cox、时依系数、Aalen 加性模型
+│   └── 只想报组间差异 ────→ RMST（限制平均生存时间）
+└── 重复测量 ──────────────→ GEE（群体效应）/ 混合模型（个体效应）
+```
+
+**最常见的选错**：有随访 + 删失却用 logistic。判据是——**你的结局有没有"随访了 3 年没死"这种人不算事件的情况？** 有 → 必须用生存分析，删失信息不能丢。
+
+### 2. 自变量怎么处理？
+
+```
+连续变量
+├── 线性关系成立 ──────────→ 直接入模
+├── 怀疑非线性 ────────────→ RCS（限制性立方样条，3–5 节点）
+└── 临床要分组 ────────────→ 尽量不切；必须切时用公认切点并说明理由
+```
+
+⚠️ **禁止**：把连续变量按中位数/三分位任意切成组再建模——人为制造信息损失和"最优切点"的 p 值操纵。除外部公认阈值（如 eGFR 60、BMI 25）外，一律优先用连续形式 + RCS。
+
+### 3. 变量筛选怎么做？
+
+```
+样本量足够（EPV ≥ 10）→ 全模型（full model）优先，避免 stepwise
+样本量不足          → 预先设定候选变量（临床知识 + 单因素 p<0.1 仅作初筛）
+高维（变量 > 事件/10）→ Lasso / 惩罚回归 + 内部验证
+```
+
+⚠️ **stepwise 是审稿雷区**：它导致系数偏倚、CI 过窄、p 值失真。若必须用，须在方法里声明并在验证集中重估。
+
+### 4. 模型怎么评价？（预测模型必做三件套）
+
+| 维度 | 指标 | 工具 |
+|---|---|---|
+| 区分度 | AUC / C-index | `pROC`、`rms::validate` |
+| 校准 | 校准曲线、Hosmer-Lemeshow、校准斜率 | `rms::calibrate`、`dcurves` |
+| 临床效用 | DCA 决策曲线 | `dcurves`、`rmda` |
+| 增值 | NRI / IDI | `nricens`、`survIDINRI` |
+| 内部验证 | Bootstrap 乐观度校正 | `rms::validate`、`boot` |
+
+**只报 AUC 不报校准 = 不合格的预测模型论文。**
+
+## 标准工作流（7 步）
+
+```
+00-setup.R       项目骨架、依赖、路径          → templates/00-setup.R
+01-clean.R       导入 → 类型 → 编码 → 缺失     → templates/01-clean.R
+02-table1.R      基线表 + 组间比较             → templates/02-table1.R
+03-regression.R  主分析模型 + 结果表           → templates/03-regression.R
+04-survival.R    KM + Cox + PH 检验            → templates/04-survival.R
+05-prediction.R  列线图 + ROC + 校准 + DCA     → templates/05-prediction.R
+06-report.qmd    Quarto 报告，图表自动生成      → templates/06-report.qmd
+```
+
+每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。
+
+## 不可妥协的质量门（每次交出结果前自查）
+
+- [ ] 结局定义、随访起点/终点、删失规则写清楚（TRIPOD 要求）
+- [ ] 连续变量没被随意二分化；分组有外部依据或明确说明
+- [ ] 缺失比例已报告，缺失机制已讨论，未直接 `na.omit()` 了事
+- [ ] 多组比较做了多重校正（`emmeans`/`multcomp`），或声明为探索性
+- [ ] 回归报告 **效应量 + 95% CI**，不只报 p 值
+- [ ] 生存分析做了 **PH 假设检验**（`cox.zph`）
+- [ ] 预测模型做了**校准**与**内部验证**（Bootstrap ≥ 500 次）
+- [ ] 样本量/EPV 已核对，未过拟合还硬报性能
+- [ ] 图：坐标轴有单位、配色考虑色盲、导出 300 dpi
+- [ ] 代码可重跑，不含 `setwd()` 与绝对路径
+
+## 常用最小包集
+
+```r
+# 数据
+tidyverse, janitor, haven, readxl
+# 表
+gtsummary, flextable, gt
+# 统计
+rms, survival, survminer, pROC, cmprsk, emmeans
+# 缺失
+mice, naniar
+# 预测/验证
+rms, dcurves, boot, riskRegression
+# 报告
+quarto, patchwork, ggsci
+```
+
+完整清单与用途见 `catalog/packages.md`（189 项，均已实测）。
+
+## 与其他资源的关系
+
+- **教材**：`catalog/books.md`（193 本，含中英文与官方文档）。核心三本：阿越《R语言实战医学统计》（中文操作）、Epi R Handbook（英文速查）、Regression Modeling Strategies（方法学权威）。
+- **视频**：`catalog/videos.md`（17 项）。
+- **验证记录**：`VERIFICATION.md` —— 每个链接的实测状态与统计口径。
+
+## 使用纪律
+
+1. **方法先于代码**：先在决策树里定位，再打开模板改写。
+2. **对照真实数据**：模板用 `survival::pbc` 演示，替换成你的数据时必须重跑每一步。
+3. **不确定就问**：统计假设拿不准时，先查 `references/` 对应章节，再查 Epi R Handbook，最后才问 AI——且要求解释而不是给答案。
+4. **别把 p<0.05 当结论**：临床意义、效应大小、置信区间、外部可推广性，四者缺一不可。

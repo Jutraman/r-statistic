@@ -1,0 +1,83 @@
+---
+title: "临床数据分析报告"
+subtitle: "队列研究 · 统计分析"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    embed-resources: true
+  docx: default
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+#| include: false
+library(tidyverse)
+library(gtsummary)
+library(survival)
+
+dat <- readRDS("data/derived/clean.rds")
+n_total <- nrow(dat)
+n_event <- sum(dat$event)
+```
+
+## 1 研究人群
+
+共 `r n_total` 例患者纳入分析，其中 `r n_event` 例
+（`r sprintf("%.1f", n_event / n_total * 100)`%）在随访期间死亡。
+
+```{r table1}
+#| label: tbl-baseline
+#| tbl-cap: "表 1 研究人群基线特征"
+
+dat |>
+  select(age, sex, bili, albumin, stage, event) |>
+  tbl_summary(
+    by = event,
+    statistic = all_continuous() ~ "{median} ({p25}, {p75})",
+    missing_text = "缺失"
+  ) |>
+  add_p() |>
+  bold_labels()
+```
+
+## 2 生存分析
+
+```{r km}
+#| label: fig-km
+#| fig-cap: "图 1 按病理分期的 Kaplan-Meier 生存曲线"
+#| fig-width: 7
+#| fig-height: 5
+
+fit_km <- survfit(Surv(time_m, event) ~ stage, data = dat)
+survminer::ggsurvplot(
+  fit_km, data = dat, pval = TRUE, conf.int = TRUE,
+  risk.table = TRUE, risk.table.height = 0.25,
+  xlab = "随访时间（月）", ylab = "生存概率",
+  palette = "jco", ggtheme = theme_bw()
+)
+```
+
+## 3 多因素 Cox 回归
+
+```{r cox}
+#| label: tbl-cox
+#| tbl-cap: "表 2 影响死亡风险的多因素 Cox 回归"
+
+cox_fit <- coxph(Surv(time_m, event) ~ age + sex + bili + albumin + stage, data = dat)
+tbl_regression(cox_fit, exponentiate = TRUE) |> bold_p(t = 0.05)
+```
+
+```{r ph}
+# PH 假设检验
+cox.zph(cox_fit)
+```
+
+## 4 结论
+
+> 本节由分析者撰写。数字全部通过内联代码自动生成，切勿手抄。

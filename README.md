@@ -11,10 +11,36 @@ R-Statistic/
 ├── R学习计划.md           # 计划源文件
 ├── index.html             # 计划面板（GitHub Pages 首页，打卡 + 进度）
 ├── CODESTYLE.md          # 代码风格
+├── skills/
+│   └── clinical-medical-stats/   # 临床统计技能包（见下节）
+├── tools/verify_links.py # 链接有效性复查工具
 ├── scripts/              # 每日脚本：主题_YYYYMMDD.R
 ├── data/                 # 数据
 └── output/               # 输出：主题_YYYYMMDD.ext
 ```
+
+## 技能包：临床医学统计（clinical-medical-stats）
+
+`skills/clinical-medical-stats/` 是一套可复用的临床统计方法论 + 代码模板，**全部实测验证**。
+
+| 内容 | 规模 | 说明 |
+|---|---|---|
+| `SKILL.md` | — | 入口：方法决策树、7 步工作流、质量门 |
+| `catalog/books.md` | **193** | 教材与在线书（含 43 份其他语种官方文档） |
+| `catalog/packages.md` | **189** | R 包与开源项目 |
+| `catalog/videos.md` | **17** | 视频课程 |
+| `references/` | 10 篇 | 工作流 / 数据准备 / 表1 / 描述与检验 / 回归 / 生存 / 预测模型 / 缺失值 / 报告规范 / 代码风格 |
+| `templates/` | 7 个 | 可运行的 R 脚本与 Quarto 报告，已在 R 4.6.1 实测通过 |
+| `VERIFICATION.md` | — | 验证方法、通过率、剔除项、修复的 8 个真实 bug |
+
+```bash
+# 从模板开始一个临床分析
+cp skills/clinical-medical-stats/templates/*.R scripts/
+# 定期复查链接有效性
+python3 tools/verify_links.py
+```
+
+**注意**：清单不是"要读完的书"，而是定向查阅索引；统计结论仍需同行与方法学审阅。
 
 ## 开始
 
