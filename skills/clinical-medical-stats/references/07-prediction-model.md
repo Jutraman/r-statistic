@@ -88,17 +88,123 @@ plot(cal)
 ResourceSelection::hoslem.test(dat$event, fitted(fit), g = 10)
 ```
 
-## 6. DCA 决策曲线
+## 6. DCA 决策曲线（dcurves 全套能力）
+
+> 来源：dcurves 官方 vignette 精读（batch01）
+
+### 6.1 基本用法
 
 ```r
 library(dcurves)
 
-dca(event ~ model1 + model2,
-    data = dat, thresholds = seq(0, .5, by = .01)) |>
+# 单模型
+dca(event ~ p_hat, data = dat, thresholds = seq(0, 0.35, by = 0.01)) |>
+  plot(smooth = TRUE)
+
+# 多模型对比（同一张图上）
+dca(event ~ modelA + modelB, data = dat, thresholds = seq(0, 0.5, by = 0.01)) |>
   plot(smooth = TRUE)
 ```
 
-判读：在某阈值范围内，曲线高于"全治"和"全不治"两条参考线 → 有临床净收益。
+⚠️ **公式右侧必须是预测概率（0–1）**。填原始协变量会报
+`All covariates/risks must be between 0 and 1`——这是最高频的 DCA 报错。
+
+```r
+dat$p_hat <- predict(fit, type = "response")   # 先算概率再进 dca
+```
+
+### 6.2 评价「已发表的模型」（外部模型复现）★
+
+不用重新拟合，直接用文献报告的系数算出概率——这是外部验证的实用姿势：
+
+```r
+dat <- dat |> mutate(
+  logodds_pub = 0.75 * famhistory + 0.26 * age - 17.5,   # 文献给的系数
+  phat_pub    = exp(logodds_pub) / (1 + exp(logodds_pub))
+)
+
+dca(event ~ phat_pub, data = dat,
+    label = list(phat_pub = "Brown 模型（已发表）")) |>
+  plot(smooth = TRUE)
+```
+
+### 6.3 纳入「检测危害」
+
+当新标志物本身有成本/风险时，净收益要扣掉危害：
+
+```r
+harm_marker <- 0.0333          # 单次检测的危害（可由临床医生给出阈值反推）
+
+# 条件策略：只有中危人群才检测 → 危害按比例折算
+intermediate <- dat$risk_group == "intermediate"
+harm_conditional <- mean(intermediate) * harm_marker
+
+dca(event ~ strategy_high_risk + strategy_joint + strategy_conditional,
+    data = dat,
+    harm = list(strategy_joint = harm_marker,
+                strategy_conditional = harm_conditional)) |>
+  plot(smooth = TRUE)
+```
+
+**危害阈值的来源**：问临床医生"即使检测 100% 准确，多少人里你才愿意做 1 次检测"——其倒数即危害。
+
+### 6.4 联合 / 条件检验策略
+
+```r
+dat <- dat |> mutate(
+  s_high_risk   = as.integer(risk_group == "high"),
+  s_joint       = as.integer(risk_group == "high" | p_hat > 0.15),
+  s_conditional = as.integer(risk_group == "high" |
+                             (risk_group == "intermediate" & p_hat > 0.15))
+)
+dca(event ~ s_high_risk + s_joint + s_conditional, data = dat, ...)
+```
+
+### 6.5 生存与竞争风险
+
+```r
+# 生存：需要指定时间点
+fit_cox <- coxph(Surv(time, event) ~ age + marker, data = dat)
+dat2 <- broom::augment(fit_cox,
+                       newdata = dat |> mutate(time = 12),
+                       type.predict = "expected") |>
+  mutate(p_fail_12m = 1 - exp(-.fitted))
+
+dca(Surv(time, event) ~ p_fail_12m, data = dat2, time = 12) |>
+  plot(smooth = TRUE)
+
+# 竞争风险：结局必须是因子，最低水平必须叫 "censor"
+dat$event_cr <- factor(dat$status,
+                       levels = c("censor", "进展", "死亡"))
+dca(Surv(time, event_cr) ~ p_fail_12m, data = dat, time = 12)
+```
+
+### 6.6 其他实用 API
+
+```r
+# 连续标志物当概率处理
+dca(event ~ marker, data = dat, as_probability = "marker")
+
+# 直接算"避免多少次干预"
+dca(event ~ marker, data = dat, as_probability = "marker") |>
+  net_intervention_avoided() |>
+  plot(smooth = TRUE)
+
+# 取净收益明细表（自己画图/做表）
+dca(...) |> as_tibble() |>
+  filter(threshold %in% seq(0.05, 0.35, by = 0.05)) |>
+  select(variable, threshold, net_benefit) |>
+  pivot_wider(id_cols = threshold, names_from = variable, values_from = net_benefit)
+
+# 病例对照数据（需校正患病率）
+dca(event ~ p_hat, data = dat, prevalence = 0.15)
+```
+
+### 6.7 判读
+
+- 曲线高于**全治（all）**和**全不治（none）**两条参考线 → 该阈值下有净收益
+- 两条模型曲线比较：谁在上方谁更优，**只在临床合理阈值区间内比较**
+- 阈值区间要**事先说清**（如 10%–40%），不能事后选"我模型赢的那段"
 
 ## 7. C-index / NRI / IDI
 

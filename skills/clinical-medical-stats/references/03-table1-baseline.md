@@ -69,6 +69,17 @@ print(CreateTableOne(vars = vars, strata = "group", data = dat, factorVars = fva
       nonnormal = c("bili"), showAllLevels = TRUE)
 ```
 
+### 表格修饰函数（gtsummary 通用）
+
+`add_global_p()` 分类整体 p ｜ `add_q()` 多重比较校正 ｜ `add_vif()` 共线性 ｜
+`add_n()` 各水平样本量 ｜ `add_glance_source_note()` 模型统计量进表注 ｜
+`add_significance_stars()` 星号 ｜ `modify_caption()` / `modify_footnote_*()` / `modify_spanning_header()` 表头与脚注。
+
+### 一个已知限制
+
+gtsummary 的**分层分析**（`tbl_strata`）官方仍标注"正在完善"。复杂分层表建议用
+`compareGroups`（`compareGroups(group ~ x | stratifier, data = dat)`）或手工 `group_split()` + `tbl_merge()`。
+
 ## 检验方法怎么选
 
 | 变量类型 | 两组 | 多组 |

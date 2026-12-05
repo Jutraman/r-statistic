@@ -127,6 +127,38 @@ fit <- flexsurv::flexsurvreg(Surv(time, event) ~ age + sex,
 # 可输出任意时点的生存概率，适合预测模型
 ```
 
+## Cox 结果森林图
+
+```r
+survminer::ggforest(cox, data = dat)     # 一步出版级森林图
+```
+
+## 累积风险
+
+`survfit()` 对象里含 `cumhaz` 元素，不必自己算 1−S(t)：
+
+```r
+km <- survfit(Surv(time, event) ~ group, data = dat)
+km$cumhaz          # 或 summary(km)$table 看各组
+```
+
+## 时依协变量（time-dependent covariates）
+
+有些变量在随访中会变（如用药、并发症），**不能直接当基线变量加进 Cox**，
+需要把数据重构成"计数过程/长格式"，用 `tmerge()` 拼接区间：
+
+```r
+# 概念流程（实际用法见 survival 包 tmerge vignette）
+# 1) 基线数据 base：id, tstart, tstop, event
+# 2) 事件数据 edata：id, time, 新变量值
+# 3) dat2 <- tmerge(base, base, id = id, tstart = 0, tstop = futime,
+#                   event = event(futime, status))
+# 4) dat2 <- tmerge(dat2, edata, id = id, 用药 = tdc(用药起始时间))
+# 5) coxph(Surv(tstart, tstop, event) ~ 用药 + ..., data = dat2)
+```
+
+**关键**：`Surv()` 变成三参数 `Surv(tstart, tstop, event)`，这才是时依分析的正确写法。
+
 ## 中位随访时间怎么报
 
 - 用**反向 KM 法**（把"删失"当事件）比简单取平均更严谨

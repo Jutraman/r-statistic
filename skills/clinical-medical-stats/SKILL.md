@@ -29,6 +29,7 @@
 | 有缺失值、要做敏感性分析 | `references/08-missing-sensitivity.md` |
 | 要写方法学段落、按 STROBE/TRIPOD 报告 | `references/09-reporting-standards.md` |
 | 代码风格与工程质量 | `references/10-style-quality.md` |
+| **分类变量编码（哑变量/偏差/多项式）** | `references/11-encoding-contrasts.md` |
 | 找书 / 找包 / 找视频 | `catalog/books.md`、`catalog/packages.md`、`catalog/videos.md` |
 
 ## 核心决策树（先定方法，再写代码）
@@ -95,6 +96,7 @@
 04-survival.R    KM + Cox + PH 检验            → templates/04-survival.R
 05-prediction.R  列线图 + ROC + 校准 + DCA     → templates/05-prediction.R
 06-report.qmd    Quarto 报告，图表自动生成      → templates/06-report.qmd
+07-contrasts.R   分类变量编码对比（看清系数含义） → templates/07-contrasts.R
 ```
 
 每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。
@@ -130,6 +132,19 @@ quarto, patchwork, ggsci
 ```
 
 完整清单与用途见 `catalog/packages.md`（189 项，均已实测）。
+
+## 学习记录与外部记忆
+
+```
+sessions/
+├── INDEX.md                  # 399 项资源的学习进度（☐未学 / ◐读结构 / ☑已学）
+├── KNOWLEDGE.md              # 蒸馏知识库：阈值、函数陷阱、代码签名
+└── YYYY-MM-DD_batchNN.md     # 每批的学习记录：增量知识 + 落地位置
+```
+
+`KNOWLEDGE.md` 是**性价比最高的文件**——里面全是"踩过才知道"的硬事实
+（`glm` 删 NA 导致长度不匹配、`MASS::select` 掩盖 `dplyr::select` 等）。
+新人上手先读它，能省掉大量试错。
 
 ## 与其他资源的关系
 

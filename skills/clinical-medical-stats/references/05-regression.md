@@ -102,16 +102,68 @@ car::Anova(fit, type = 3)                 # 交互项 p 值
 emmeans::emmeans(fit, ~ age | sex, at = list(age = c(40, 60, 80)))
 ```
 
-## 结果表
+## 结果表（gtsummary 全家桶）
 
 ```r
-gtsummary::tbl_regression(fit, exponentiate = TRUE) |>
-  gtsummary::add_global_p() |>
-  gtsummary::as_flex_table() |>
-  flextable::save_as_docx(path = "output/tables/regression_20261206.docx")
+tbl_regression(fit, exponentiate = TRUE,
+               label = list(age ~ "年龄", sex ~ "性别", bili ~ "胆红素")) |>
+  add_global_p() |>              # 分类变量整体 p
+  add_vif() |>                   # 直接加 VIF 列，省去手查共线性
+  add_q() |>                     # 多重比较校正后的 q 值
+  add_glance_source_note() |>    # 把 R²/AIC 写进表注
+  add_n() |>                     # 各水平样本量
+  bold_p(t = 0.05) |>
+  bold_labels() |>
+  as_flex_table() |>
+  flextable::save_as_docx(path = "output/tables/regression.docx")
 ```
 
-或 `modelsummary::modelsummary(list(模型1, 模型2), stars = TRUE, output = "table.docx")`。
+可用修饰：`modify_header()` / `modify_footnote_*()` / `modify_spanning_header()` /
+`modify_caption()` / `bold_levels()` / `add_significance_stars()`。
+
+或 `modelsummary::modelsummary(list(m1, m2), stars = TRUE, output = "table.docx")`。
+
+## 单因素全表（筛选用）
+
+```r
+dat |>
+  select(outcome, age, sex, bili, albumin, stage) |>
+  tbl_uvregression(
+    method    = glm,
+    y         = outcome,
+    method.args = list(family = binomial),
+    exponentiate = TRUE
+  )
+```
+一次出全部单因素 OR——比手写循环干净。（变量筛选仍要注意：单因素 p<0.1 只能当**初筛**，不能当入选依据。）
+
+## 嵌套模型比较
+
+```r
+lmtest::lrtest(model_small, model_big)   # 似然比检验，比看 AIC 更正式
+```
+
+## 森林图两法
+
+```r
+# A. ggplot2 手搓（控制力最强）
+broom::tidy(fit, exponentiate = TRUE, conf.int = TRUE) |>
+  filter(term != "(Intercept)") |>
+  ggplot(aes(x = estimate, y = fct_reorder(term, estimate))) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_pointrange(aes(xmin = conf.low, xmax = conf.high)) +
+  scale_x_log10() + theme_bw() +
+  labs(x = "OR (95% CI)", y = NULL)
+
+# B. easystats 体系（省事）
+parameters::model_parameters(fit, exponentiate = TRUE) |>
+  see::plot()          # 或 bayestestR/effectsize 配套
+```
+
+## 分类变量的编码方式
+
+系数含义取决于编码。**有序因子默认用正交多项式编码，输出的是趋势分量（.L/.Q/.C）而非各水平 OR**——
+这是"看不懂模型输出"最常见的原因。详见 `11-encoding-contrasts.md`。
 
 ## 变量筛选的克制
 

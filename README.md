@@ -29,8 +29,9 @@ R-Statistic/
 | `catalog/books.md` | **193** | 教材与在线书（含 43 份其他语种官方文档） |
 | `catalog/packages.md` | **189** | R 包与开源项目 |
 | `catalog/videos.md` | **17** | 视频课程 |
-| `references/` | 10 篇 | 工作流 / 数据准备 / 表1 / 描述与检验 / 回归 / 生存 / 预测模型 / 缺失值 / 报告规范 / 代码风格 |
-| `templates/` | 7 个 | 可运行的 R 脚本与 Quarto 报告，已在 R 4.6.1 实测通过 |
+| `references/` | 11 篇 | 工作流 / 数据准备 / 表1 / 描述与检验 / 回归 / 生存 / 预测模型 / 缺失值 / 报告规范 / 代码风格 / **分类变量编码** |
+| `templates/` | 8 个 | 可运行的 R 脚本与 Quarto 报告，已在 R 4.6.1 实测通过 |
+| `sessions/` | — | **外部记忆**：INDEX 进度表（399 项）+ KNOWLEDGE 蒸馏知识库 + 分批学习记录 |
 | `VERIFICATION.md` | — | 验证方法、通过率、剔除项、修复的 8 个真实 bug |
 
 ```bash

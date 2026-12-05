@@ -144,6 +144,26 @@ dt[, .(n = .N, mean_age = mean(age, na.rm = TRUE)), by = .(group, stage)]
 - [ ] 依赖 `library()` 全在顶部
 - [ ] 输出统一进 `output/` 带日期
 
+## 报错急救表（临床数据高频）
+
+> 来源：Epi R Handbook 第 47 章 + 实测
+
+| 报错信息 | 真实原因 | 解法 |
+|---|---|---|
+| `unexpected symbol in: ...` | 缺逗号 / 括号不配对 | 看报错中指出的位置前一个字符 |
+| `could not find function "x"` | 函数名拼错，或包没 `library()` | `??x` 查是哪个包；确认已加载 |
+| `Error in select(data, var) : unused argument (var)` | **`MASS::select` 掩盖了 `dplyr::select`**（加载 MASS 后必现） | 写 `dplyr::select()`；或用 `conflicted` 包 |
+| `invalid factor level, NA generated` | 对因子 `replace_na()` 加了新值 | 先 `forcats::fct_expand()` 或转字符再加 |
+| `Insufficient values in manual scale` | `scale_fill_manual()` 色数 < 因子水平数 | 补色，或改用 `scale_fill_brewer()` |
+| `All covariates/risks must be between 0 and 1` | `dcurves::dca()` 公式右侧填了原始变量 | 先算预测概率再传入 |
+| `Response and predictor must be vectors of the same length` | `glm` 删了含 NA 的行，`fitted()` 变短 | 显式 `drop_na()` 后建模 |
+| `ordered factor with non-numeric levels` | `rms::lrm/cph` 不接受有序因子 + 文本水平 | 转无序因子或数值 |
+| `unused argument (dxy = TRUE)` | 新版 `rms::validate()` 已移除该参数 | 直接 `validate(fit, B = 200)` |
+| R Markdown `options[[sprintf("fig.%s", i)]]` | chunk 选项把 `out.width` 与 `fig.width` 搞混 | 尺寸用 `fig.width`，显示用 `out.width` |
+| 管道后莫名报错 | 重排动词时漏删或多留一个 `|>` | 逐行注释排查 |
+
+**通用排查顺序**：读报错原文 → `?函数名` 看参数 → 搜报错（加 "R"）→ 最小可复现例 → 再求助。
+
 ## 代码审查的四个问题
 
 写完一段代码，问自己：

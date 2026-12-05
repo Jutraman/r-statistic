@@ -17,13 +17,33 @@
 ```r
 library(naniar)
 
-miss_var_summary(dat)                 # 每列缺失数/比例
-miss_case_summary(dat)                # 每例缺失数
-vis_miss(dat)                         # 缺失模式图
-gg_miss_upset(dat)                    # 共同缺失模式
+pct_miss(dat)                  # 全表缺失百分比（单个数字，写方法学段用）
+n_miss(dat)                    # 全表缺失个数
+miss_var_summary(dat)          # 每列缺失数/比例/排序
+miss_case_summary(dat)         # 每例缺失数
+vis_miss(dat)                  # 缺失模式热图
+gg_miss_var(dat, facet = group, show_pct = TRUE)   # 按分组看各列缺失 ★
+gg_miss_upset(dat)             # 共同缺失模式（哪些变量一起缺）
 
-# 缺失是否与分组/结局相关（判断是否 MAR 的线索）
+# 缺失是否与分组/结局相关（判断 MAR 的线索）
 dat |> group_by(group) |> miss_var_summary()
+```
+
+**影子列**：把"缺失本身"当变量来分析。
+
+```r
+dat_shadow <- naniar::bind_shadow(dat)   # 每列生成 x_NA 的 TRUE/FALSE 副本
+# 用来看"某变量缺失的人，其他变量有什么特征"——这是判断 MAR vs MNAR 的实证线索
+dat_shadow |>
+  group_by(bili_NA) |>
+  summarise(mean_age = mean(age, na.rm = TRUE))
+```
+
+**散点图里的缺失**：`ggplot` 默认丢掉含 NA 的点，`geom_miss_point()` 把它们画在边缘，
+避免"看起来没有缺失"的错觉。
+
+```r
+ggplot(dat, aes(x = age, y = bili)) + naniar::geom_miss_point()
 ```
 
 ## 第三步：选择处理方法
