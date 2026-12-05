@@ -17,16 +17,30 @@
 
 进度：**7/399**（1.8%）
 
-## 学习策略
+## 学习策略（分层，不平均用力）
 
-不是平均用力。按对**临床统计实战**的边际价值排序：
+399 项里真正需要精读的大约 60 项，其余按档处理。
 
-1. **T1 直接可用**：Epi R Handbook、阿越两本、R for Health Data Science、rms/RMS、gtsummary/dcurves/survival 文档
-2. **T2 方法学深化**：FIMD（多重插补）、TRIPOD 相关、Causal Inference、Meta 分析
-3. **T3 通用 R 能力**：R4DS 各章、Advanced R、Efficient R
-4. **T4 低优先**：生态门户、其他语种译本、非临床领域书
+| 档 | 内容 | 数量（估） | 处理方式 |
+|---|---|---|---|
+| **T1 精读** | 临床统计核心书 + 核心包文档 | ~35 | 抓结构 + 关键章 + 代码块，提取增量知识 |
+| **T2 选读** | 方法学深化（插补/因果/Meta/预测模型） | ~40 | 只读与临床建模相关的章 |
+| **T3 浏览** | 通用 R 能力（R4DS 各章、工程） | ~55 | 读目录 + 抽查一章 |
+| **T4 免读** | 生态门户、期刊、其他语种译本、非临床领域 | ~270 | 标 `—`，仅作索引 |
 
-每批 5–8 项，每项产出：结构 + 增量知识点 + 落地到哪篇 reference。
+**每批 5–8 项，每项产出**：结构 + 增量知识点 + 落地到哪篇 reference。
+判定标准：只记「现有 skill 没有」或「现有 skill 说错/不足」的，不重复抄书。
+
+### 批次计划
+
+| 批次 | 重点 | 状态 |
+|---|---|---|
+| batch01 | Epi Handbook、阿越两本、dcurves、gtsummary | ✅ 完成 |
+| batch02 | R for Health Data Science、BBR(Harrell)、Handbook of Biological Statistics、survival/mice vignette | 待做 |
+| batch03 | 阿越预测模型书 20–33 章（评价+校准）、TRIPOD 相关 | 待做 |
+| batch04 | FIMD、Causal Inference (What If/Mixtape)、Meta 分析 | 待做 |
+| batch05 | R4DS 各章对照、Advanced R、Efficient R | 待做 |
+| batch06+ | T3/T4 批量归档 | 待做 |
 
 ## 教材 B
 
