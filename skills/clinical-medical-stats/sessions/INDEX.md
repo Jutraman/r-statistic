@@ -1,6 +1,6 @@
 # 学习进度索引
 
-> **外部记忆**：记录 399 项资源的学习状态，避免上下文丢失导致重复学习或遗漏。
+> **外部记忆**：记录 405 项资源的学习状态，避免上下文丢失导致重复学习或遗漏。
 > 状态：`☐` 未学 ｜ `◐` 已读结构 ｜ `☑` 已学且有落地产出
 > 批次详情见 `YYYY-MM-DD_batchNN.md`；蒸馏知识见 `KNOWLEDGE.md`。
 
@@ -8,25 +8,25 @@
 
 | 项 | 数量 |
 |---|---|
-| 教材 B | 193 |
+| 教材 B | 199 |
 | 项目 P | 189 |
 | 视频 V | 17 |
-| **已学 ☑** | **13** |
-| 剩余 | 386 |
+| **已学 ☑** | **14** |
+| 剩余 | 391 |
 
-进度：**13/399**（3.3% 全量）
-有效进度：**13/~130**（T1–T3 需真正学习的项，≈10%；其余为 T4 索引档，不作深读）
+进度：**14/405**（3.5% 全量）
+有效进度：**14/~132**（T1–T3 需真正学习的项，≈11%；其余 ~270 为 T4 索引档）
 
 ## 学习策略（分层，不平均用力）
 
 | 档 | 内容 | 数量（估） | 处理方式 |
 |---|---|---|---|
-| **T1 精读** | 临床统计核心书 + 核心包文档 | ~35 | 抓结构 + 关键章 + 代码块 |
-| **T2 选读** | 方法学深化（插补/因果/Meta/预测模型） | ~40 | 只读与临床建模相关的章 |
+| **T1 精读** | 临床统计核心书 + 核心包文档 | ~37 | 结构 + 关键章 + 代码块 |
+| **T2 选读** | 方法学深化（插补/因果/Meta/预测模型） | ~40 | 只读相关章 |
 | **T3 浏览** | 通用 R 能力（R4DS、工程） | ~55 | 目录 + 抽查一章 |
 | **T4 免读** | 生态门户、期刊、其他语种译本、非临床领域 | ~270 | 标 `—`，仅作索引 |
 
-> **工具经验**：CRAN 上的 vignette 链接常 404；**本机装好的包，`?函数名` 帮助页才是最权威的文档源**。
+> **工具经验**：CRAN 的 vignette 链接常 404；**本机装好的包，`?函数名` 帮助页是最权威的文档源**。
 
 ### 批次记录
 
@@ -35,207 +35,213 @@
 | batch01 | Epi Handbook、阿越两本、dcurves、gtsummary | ✅ |
 | batch02 | Health Data Science、Harrell 自查清单、finalfit、mice | ✅ |
 | batch03 | 阿越预测模型 ch23/25/27/29、survival tmerge | ✅ |
-| batch04 | FIMD 多重插补、因果推断（What If/Mixtape）、Meta 分析 | 待做 |
-| batch05 | R4DS 各章、Advanced R、工程类 | 待做 |
+| batch04 | FIMD、阿越 PSM/PSW；**发现并修复 catalog 漏收 RMS/FIMD 的缺陷** | ✅ |
+| batch05 | 因果推断 What If（DAG）、Meta 分析、rms 实测 | 待做 |
 | batch06+ | T3/T4 批量归档 | 待做 |
 
 ## 教材 B
 
 | ID | 名称 | 状态 | 备注 |
 |----|------|------|------|
-| B001 | Biostatistics for Biomedical Research | ☑ | 结构 + Harrell 自查清单精读 |
+| B001 | Biostatistics for Biomedical Research | ☑ | 结构 + Harrell 自查清单 |
 | B002 | Epidemiologist R Handbook ⭐ | ☑ | 31 章结构 + 5 章精读 |
-| B003 | R语言实战医学统计 ⭐ | ☑ | 44 章结构 + 编码/RCS/表1/logistic |
-| B004 | R语言实战临床预测模型 ⭐ | ☑ | 43 章结构 + 校准/C-index/NRI/ROC比较 4 章精读 |
-| B005 | R for Health Data Science ⭐ | ☑ | 全书结构 + 二分/finalfit 章 |
+| B003 | R语言实战医学统计 ⭐ | ☑ | 44 章结构 + 编码/RCS/表1/logistic/PSM/PSW |
+| B004 | R语言实战临床预测模型 ⭐ | ☑ | 43 章结构 + 校准/C-index/NRI/ROC |
+| B005 | R for Health Data Science ⭐ | ☑ | 结构 + 二分/finalfit 章 |
 | B006 | Handbook of Biological Statistics | ☐ |  |
 | B007 | R for Epidemiology | ☐ |  |
 | B008 | Practical Statistics for Medical Research | ☐ |  |
 | B009 | 📄 Analysis of Epidemiological Data Using R and Epicalc — | ☐ |  |
 | B010 | 📄 Is R Suitable Enough for Biostatisticians? — Adrian Ol | ☐ |  |
-| B011 | Analysis of Survival Data | ☐ |  |
-| B012 | Doing Meta-Analysis with R | ☐ |  |
-| B013 | Causal Inference The Mixtape | ☐ |  |
-| B014 | Causal Inference What If | ☐ |  |
-| B015 | The Effect | ☐ |  |
-| B016 | Tidy Modeling with R ⭐ | ☐ |  |
-| B017 | ModernDive | ☐ |  |
-| B018 | Exploratory Data Analysis with R | ☐ |  |
-| B019 | An Introduction to Statistical Learning | ☐ |  |
-| B020 | Hands-On Machine Learning with R | ☐ |  |
-| B021 | The caret Package | ☐ |  |
-| B022 | mlr3 book | ☐ |  |
-| B023 | Interpretable Machine Learning | ☐ |  |
-| B024 | Explanatory Model Analysis | ☐ |  |
-| B025 | Statistical Analysis of Clinical Trials | ☐ |  |
-| B026 | An Introduction to the Bootstrap | ☐ |  |
-| B027 | Bayesian Data Analysis | ☐ |  |
-| B028 | Doing Bayesian Data Analysis | ☐ |  |
-| B029 | Econometrics with R | ☐ |  |
-| B030 | Introduction to Probability and Statistics Using R | ☐ |  |
-| B031 | OpenIntro Statistics | ☐ |  |
-| B032 | Introduction to Modern Statistics | ☐ |  |
-| B033 | Learning Statistics with R | ☐ |  |
-| B034 | Statistical Thinking for the 21st Century | ☐ |  |
-| B035 | Statistical Computing with R | ☐ |  |
-| B036 | Modern Statistics for Modern Biology | ☐ |  |
-| B037 | R Companion Handbook | ☐ |  |
-| B038 | Statistical Rethinking 课程 | ☐ |  |
-| B039 | Teacups Giraffes and Statistics | ☐ |  |
-| B040 | Data Analysis and Visualization in R | ☐ |  |
-| B041 | Data Analysis and Visualization Ecology | ☐ |  |
-| B042 | R for Data Analysis in easy steps | ☐ |  |
-| B043 | Discovering Statistics | ☐ |  |
-| B044 | 📄 Using R for Data Analysis and Graphics | ☐ |  |
-| B045 | 📄 Visual Statistics. Use R! — Alexey Shipunov | ☐ |  |
-| B046 | 📄 Practical Regression and Anova using R — Julian Farawa | ☐ |  |
-| B047 | 📄 Statistical Computing and Graphics Course Notes — Fran | ☐ |  |
-| B048 | 📄 Introduction to the R Project for Statistical Computin | ☐ |  |
-| B049 | 📄 Statistics Using R with Biological Examples — Kim Seef | ☐ |  |
-| B050 | 📄 Applied Statistics for Bioinformatics Using R — Wim Kr | ☐ |  |
-| B051 | 📄 Multilevel Modeling in R — Paul Bliese , a brief intro | ☐ |  |
-| B052 | 📄 Statistics with R and S-Plus — Hugo Quené | ☐ |  |
-| B053 | 📄 Statistics and R Reading Notes — (6th Edition) by Junx | ☐ |  |
-| B054 | 📄 Statistical Analysis with R — Anastasios Katsileros ,  | ☐ |  |
-| B055 | 📄 Základy pravdepodobnosti a matematickej štatistiky — ( | ☐ |  |
-| B056 | 📄 Phân tích sô liêu và biêu dô băng — ("A Short Guide to | ☐ |  |
-| B057 | R Graphics Cookbook 2e | ☐ |  |
-| B058 | ggplot2 Elegant Graphics | ☐ |  |
-| B059 | Data Visualization A Practical Introduction | ☐ |  |
-| B060 | Fundamentals of Data Visualization | ☐ |  |
-| B061 | ggplot2 Internals | ☐ |  |
-| B062 | Data Visualization with R | ☐ |  |
-| B063 | Interactive Web-Based Data Visualization | ☐ |  |
-| B064 | Hands-On Data Visualization | ☐ |  |
-| B065 | Data Visualization in R and Python | ☐ |  |
-| B066 | STHDA ggplot2 教程 | ☐ |  |
-| B067 | R Packages | ☐ |  |
-| B068 | R Markdown The Definitive Guide | ☐ |  |
-| B069 | R Markdown Cookbook | ☐ |  |
-| B070 | bookdown Authoring Books | ☐ |  |
-| B071 | Happy Git and GitHub for the useR | ☐ |  |
-| B072 | Efficient R Programming | ☐ |  |
-| B073 | Mastering Shiny | ☐ |  |
-| B074 | Engineering Production-Grade Shiny Apps | ☐ |  |
-| B075 | Hands-On Programming with R | ☐ |  |
-| B076 | R Programming for Data Science | ☐ |  |
-| B077 | Tidyverse Style Guide | ☐ |  |
-| B078 | Quarto Guide | ☐ |  |
-| B079 | 📄 R Inferno | ☐ |  |
-| B080 | Data Science at the Command Line | ☐ |  |
-| B081 | The Art of R Programming | ☐ |  |
-| B082 | Distill for R Markdown | ☐ |  |
-| B083 | R for Reproducible Scientific Analysis | ☐ |  |
-| B084 | Programming with R SWC | ☐ |  |
-| B085 | 📄 Creating R Packages, Using CRAN, R-Forge, And Local R  | ☐ |  |
-| B086 | 📄 Construire un Package — building a package in R, eithe | ☐ |  |
-| B087 | R4DS 2e ⭐ | ☐ |  |
-| B088 | R4DS 1e | ☐ |  |
-| B089 | R Cookbook 2e | ☐ |  |
-| B090 | R语言零基础入门 | ☐ |  |
-| B091 | Advanced R | ☐ |  |
-| B092 | R Data Import Export | ☐ |  |
-| B093 | Text Mining with R | ☐ |  |
-| B094 | Geocomputation with R | ☐ |  |
-| B095 | Orchestrating Single-Cell Analysis | ☐ |  |
-| B096 | Flexible Regression and Smoothing | ☐ |  |
-| B097 | Generalized Additive Models | ☐ |  |
-| B098 | Introduction to Data Science | ☐ |  |
-| B099 | Data Science in a Box | ☐ |  |
-| B100 | Ecological Models and Data in R | ☐ |  |
-| B101 | blogdown 建站 | ☐ |  |
-| B102 | R 语言编程艺术 | ☐ |  |
-| B103 | YaRrr Pirate Guide to R | ☐ |  |
-| B104 | Tidyverse Cookbook | ☐ |  |
-| B105 | Genomics R Intro | ☐ |  |
-| B106 | Analysis of Single Cell RNA-seq Data | ☐ |  |
-| B107 | Spatial Data Science | ☐ |  |
-| B108 | R as GIS | ☐ |  |
-| B109 | The Book of R | ☐ |  |
-| B110 | 📄 R for Beginners (Paradis) | ☐ |  |
-| B111 | 📄 The R Guide | ☐ |  |
-| B112 | 📄 simpleR | ☐ |  |
-| B113 | 📄 R Reference Card | ☐ |  |
-| B114 | 📄 R 参考卡片 v2 | ☐ |  |
-| B115 | 📄 R 时间序列 | ☐ |  |
-| B116 | 📄 R 回归参考 | ☐ |  |
-| B117 | 📄 R 分布参考 | ☐ |  |
-| B118 | 📄 R 包开发参考 | ☐ |  |
-| B119 | 📄 R 数据分析导论 | ☐ |  |
-| B120 | R4DS 习题解答 | ☐ |  |
-| B121 | 📄 An Introduction to S and the Hmisc and Design Librarie | ☐ |  |
-| B122 | 📄 IcebreakeR — Andrew Robinson | ☐ |  |
-| B123 | 📄 An Introduction to R — Longhow Lam | ☐ |  |
-| B124 | 📄 R and Data Mining: Examples and Case Studies — Yanchan | ☐ |  |
-| B125 | 📄 A Student's Guide to R — Nicholas J. Horton, Randall P | ☐ |  |
-| B126 | 📄 Notes on the use of R for psychology experiments and q | ☐ |  |
-| B127 | 📄 R for Windows Users (version 2.0) — Ko-Kang Wang | ☐ |  |
-| B128 | 📄 Building Microsoft Windows Versions of R and R package | ☐ |  |
-| B129 | 📄 A Guide for the Unwilling S User — Patrick Burns | ☐ |  |
-| B130 | 📄 The R language — a short companion — Marc Vandemeulebr | ☐ |  |
-| B131 | 📄 An R companion to 'Experimental Design' — Vikneswaran | ☐ |  |
-| B132 | 📄 A (Not So) Short Introduction to S4 — Christophe Genol | ☐ |  |
-| B133 | 📄 Guide to Credit Scoring in R — Dhruv Sharma | ☐ |  |
-| B134 | 📄 R for Biologists — Marco Martinez | ☐ |  |
-| B135 | 📄 R Commander: An Introduction — Natasha Karp | ☐ |  |
-| B136 | 📄 Matlab® / R Reference — David Hiebeler | ☐ |  |
-| B137 | 📄 An introduction to data cleaning with R — Edwin de Jon | ☐ |  |
-| B138 | 📄 Introduction to visualising spatial data in R — Robin  | ☐ |  |
-| B139 | 📄 R reference card — Jonathan Baron | ☐ |  |
-| B140 | 📄 R reference card data mining — Yanchang Zhao | ☐ |  |
-| B141 | 📄 A (very) short Introduction to R — Paul Torfs and Clau | ☐ |  |
-| B142 | 📄 R reference card — : original by Tom Short, translatio | ☐ |  |
-| B143 | 📄 Frequently asked questions — Sizhe Liu . A collection  | ☐ |  |
-| B144 | 📄 Introduction à R — Julien Barnier, a simple introducti | ☐ |  |
-| B145 | 📄 R Reader — Jörg Groß & Benjamin Peters | ☐ |  |
-| B146 | 📄 Principali tecniche di regressione con R — Vito Ricci | ☐ |  |
-| B147 | 📄 Creare packages per R sotto Windows XP — Fabio Frascat | ☐ |  |
-| B148 | 📄 Analisi econometrica delle serie storiche con R — Serg | ☐ |  |
-| B149 | 📄 El arte de programar en R — Julio Sergio Santana and E | ☐ |  |
-| B150 | 📄 An introduction to R on examples — Viktor Hnatyuk | ☐ |  |
-| B151 | A Chinese translation of the manual "An --> by Guohui Di | ☐ |  |
-| B152 | Uvod u koristenje R-a — Damir Kasum and Tarzan Legovic,  | ☐ |  |
-| B153 | Osnovne naredbe u R-u — Damir Kasum, a quick reference c | ☐ |  |
-| B154 | Cvičení z biostatistiky: Základy práce se softwarem R —  | ☐ |  |
-| B155 | Noter om R — Morten Larsen and Peter Sestoft | ☐ |  |
-| B156 | R language manual in Farsi — Saeed Mousavi | ☐ |  |
-| B157 | SNA in R Tutorial in Farsi — Mohsen Raeesi | ☐ |  |
-| B158 | Special topics with R in Farsi — Saeed Mousavi | ☐ |  |
-| B159 | R Commander: Petit guide pratique — Jean-Philippe Gaudro | ☐ |  |
-| B160 | R pour les débutants — Emmanuel Paradis, the French vers | ☐ |  |
-| B161 | Introduction à la programmation en R, Cinquième édition  | ☐ |  |
-| B162 | Brise Glace-R (ouvrir la voie aux pôles statistiques) —  | ☐ |  |
-| B163 | Aide mémoire R — Mayeul Kauffmann, a reference card in F | ☐ |  |
-| B164 | Four documents by Christophe Genolini: "Petit Manuel de  | ☐ |  |
-| B165 | Lire ; Compter ; Tester... avec R — reading data, univar | ☐ |  |
-| B166 | R, Bonnes pratiques — R, good practices | ☐ |  |
-| B167 | Aide-mémoire de statistique appliquée à la biologie — Ma | ☐ |  |
-| B168 | L'Actuariat avec R — Arthur Charpentier and Christophe D | ☐ |  |
-| B169 | Einführung in R — Günther Sawitzki , lecture notes for a | ☐ |  |
-| B170 | Angewandte Statistik für die biologischen Wissenschaften | ☐ |  |
-| B171 | Μια (πολύ) σύντομη εισαγωγή στην R — Paul Torfs and Clau | ☐ |  |
-| B172 | Lecture Notes for Introduction to R — Konstantinos Fokia | ☐ |  |
-| B173 | R<-...erre, erre...! (Bevezetés az R-nyelv és környzet h | ☐ |  |
-| B174 | Esercitazioni di statistica biomedica — (Alcune note su  | ☐ |  |
-| B175 | Japanese translations of R manuals and help pages by Shi | ☐ |  |
-| B176 | Analiza i prognozowanie szeregow czasowych. Praktyczne w | ☐ |  |
-| B177 | Wprowadzenie do srodowiska R — Lukasz Komsta | ☐ |  |
-| B178 | Przewodnik po pakiecie R — Przemyslaw Biecek . This is t | ☐ |  |
-| B179 | Statystyczna analiza danych z wykorzystaniem programu R  | ☐ |  |
-| B180 | Podstawy statystyki z przykladami w R — Tomasz Gorecki | ☐ |  |
-| B181 | Analiza danych jakosciowych i symbolicznych z wykorzysta | ☐ |  |
-| B182 | Uogólniona miara odległosci GDM w statystycznej analizie | ☐ |  |
-| B183 | Wprowadzenie do R — Artur Suchwalko, Agnieszka Suchwalko | ☐ |  |
-| B184 | Wprowadzenie do R dla programistow innych jezykow — Artu | ☐ |  |
-| B185 | Bioestatística usando R — Colin Robert Beasley . "Introd | ☐ |  |
-| B186 | Tóppicos de Estatística utilizando R — Fernando Itano | ☐ |  |
-| B187 | Guia de instalação do R — Fernando Itano | ☐ |  |
-| B188 | Estatística aplicada à ecologia usando o R — Diogo Borge | ☐ |  |
-| B189 | Introdução ao uso do programa R — Victor Lemes Landeiro | ☐ |  |
-| B190 | R pentru Incepatori — the Romanian version of "R for Beg | ☐ |  |
-| B191 | Nagljadnaja statistika. Ispoljzuem R! — A. B. Shipunov,  | ☐ |  |
-| B192 | R para Principiantes — the Spanish version of "R for Beg | ☐ |  |
-| B193 | Introducción al uso de R y R Commander para el análisis  | ☐ |  |
+| B011 | Regression Modeling Strategies (RMS) ⭐ — Frank Harrell（预 | ☑ | 结构（批次04 补收录） |
+| B012 | Flexible Imputation of Missing Data (FIMD) ⭐ — Stef van  | ☑ | ch2.7 何时不用 MI + ch2.8 m 取值 |
+| B013 | Analysis of Survival Data | ☐ |  |
+| B014 | Doing Meta-Analysis with R | ☐ |  |
+| B015 | Causal Inference The Mixtape | ☐ |  |
+| B016 | Causal Inference What If | ☐ |  |
+| B017 | The Effect | ☐ |  |
+| B018 | Tidy Modeling with R ⭐ | ☐ |  |
+| B019 | ModernDive | ☐ |  |
+| B020 | Exploratory Data Analysis with R | ☐ |  |
+| B021 | An Introduction to Statistical Learning | ☐ |  |
+| B022 | Hands-On Machine Learning with R | ☐ |  |
+| B023 | The caret Package | ☐ |  |
+| B024 | mlr3 book | ☐ |  |
+| B025 | Interpretable Machine Learning | ☐ |  |
+| B026 | Explanatory Model Analysis | ☐ |  |
+| B027 | Statistical Analysis of Clinical Trials | ☐ |  |
+| B028 | An Introduction to the Bootstrap | ☐ |  |
+| B029 | Bayesian Data Analysis | ☐ |  |
+| B030 | Doing Bayesian Data Analysis | ☐ |  |
+| B031 | Econometrics with R | ☐ |  |
+| B032 | Introduction to Probability and Statistics Using R | ☐ |  |
+| B033 | OpenIntro Statistics | ☐ |  |
+| B034 | Introduction to Modern Statistics | ☐ |  |
+| B035 | Learning Statistics with R | ☐ |  |
+| B036 | Statistical Thinking for the 21st Century | ☐ |  |
+| B037 | Statistical Computing with R | ☐ |  |
+| B038 | Modern Statistics for Modern Biology | ☐ |  |
+| B039 | R Companion Handbook | ☐ |  |
+| B040 | Statistical Rethinking 课程 | ☐ |  |
+| B041 | Teacups Giraffes and Statistics | ☐ |  |
+| B042 | Data Analysis and Visualization in R | ☐ |  |
+| B043 | Data Analysis and Visualization Ecology | ☐ |  |
+| B044 | R for Data Analysis in easy steps | ☐ |  |
+| B045 | Discovering Statistics | ☐ |  |
+| B046 | 📄 Using R for Data Analysis and Graphics | ☐ |  |
+| B047 | 📄 Visual Statistics. Use R! — Alexey Shipunov | ☐ |  |
+| B048 | 📄 Practical Regression and Anova using R — Julian Farawa | ☐ |  |
+| B049 | 📄 Statistical Computing and Graphics Course Notes — Fran | ☐ |  |
+| B050 | 📄 Introduction to the R Project for Statistical Computin | ☐ |  |
+| B051 | 📄 Statistics Using R with Biological Examples — Kim Seef | ☐ |  |
+| B052 | 📄 Applied Statistics for Bioinformatics Using R — Wim Kr | ☐ |  |
+| B053 | 📄 Multilevel Modeling in R — Paul Bliese , a brief intro | ☐ |  |
+| B054 | 📄 Statistics with R and S-Plus — Hugo Quené | ☐ |  |
+| B055 | 📄 Statistics and R Reading Notes — (6th Edition) by Junx | ☐ |  |
+| B056 | 📄 Statistical Analysis with R — Anastasios Katsileros ,  | ☐ |  |
+| B057 | 📄 Základy pravdepodobnosti a matematickej štatistiky — ( | ☐ |  |
+| B058 | 📄 Phân tích sô liêu và biêu dô băng — ("A Short Guide to | ☐ |  |
+| B059 | R Graphics Cookbook 2e | ☐ |  |
+| B060 | ggplot2 Elegant Graphics | ☐ |  |
+| B061 | Data Visualization A Practical Introduction | ☐ |  |
+| B062 | Fundamentals of Data Visualization | ☐ |  |
+| B063 | ggplot2 Internals | ☐ |  |
+| B064 | Data Visualization with R | ☐ |  |
+| B065 | Interactive Web-Based Data Visualization | ☐ |  |
+| B066 | Hands-On Data Visualization | ☐ |  |
+| B067 | Data Visualization in R and Python | ☐ |  |
+| B068 | STHDA ggplot2 教程 | ☐ |  |
+| B069 | R Packages | ☐ |  |
+| B070 | R Markdown The Definitive Guide | ☐ |  |
+| B071 | R Markdown Cookbook | ☐ |  |
+| B072 | bookdown Authoring Books | ☐ |  |
+| B073 | Happy Git and GitHub for the useR | ☐ |  |
+| B074 | Efficient R Programming | ☐ |  |
+| B075 | Mastering Shiny | ☐ |  |
+| B076 | Engineering Production-Grade Shiny Apps | ☐ |  |
+| B077 | Hands-On Programming with R | ☐ |  |
+| B078 | R Programming for Data Science | ☐ |  |
+| B079 | Tidyverse Style Guide | ☐ |  |
+| B080 | Quarto Guide | ☐ |  |
+| B081 | 📄 R Inferno | ☐ |  |
+| B082 | Data Science at the Command Line | ☐ |  |
+| B083 | The Art of R Programming | ☐ |  |
+| B084 | Distill for R Markdown | ☐ |  |
+| B085 | R for Reproducible Scientific Analysis | ☐ |  |
+| B086 | Programming with R SWC | ☐ |  |
+| B087 | 📄 Creating R Packages, Using CRAN, R-Forge, And Local R  | ☐ |  |
+| B088 | 📄 Construire un Package — building a package in R, eithe | ☐ |  |
+| B089 | R4DS 2e ⭐ | ☐ |  |
+| B090 | R4DS 1e | ☐ |  |
+| B091 | R Cookbook 2e | ☐ |  |
+| B092 | R语言零基础入门 | ☐ |  |
+| B093 | Advanced R | ☐ |  |
+| B094 | R Data Import Export | ☐ |  |
+| B095 | Text Mining with R | ☐ |  |
+| B096 | Geocomputation with R | ☐ |  |
+| B097 | Orchestrating Single-Cell Analysis | ☐ |  |
+| B098 | Flexible Regression and Smoothing | ☐ |  |
+| B099 | Generalized Additive Models | ☐ |  |
+| B100 | Introduction to Data Science | ☐ |  |
+| B101 | Data Science in a Box | ☐ |  |
+| B102 | Ecological Models and Data in R | ☐ |  |
+| B103 | blogdown 建站 | ☐ |  |
+| B104 | R 语言编程艺术 | ☐ |  |
+| B105 | YaRrr Pirate Guide to R | ☐ |  |
+| B106 | Tidyverse Cookbook | ☐ |  |
+| B107 | Genomics R Intro | ☐ |  |
+| B108 | Analysis of Single Cell RNA-seq Data | ☐ |  |
+| B109 | Spatial Data Science | ☐ |  |
+| B110 | R as GIS | ☐ |  |
+| B111 | The Book of R | ☐ |  |
+| B112 | 📄 R for Beginners (Paradis) | ☐ |  |
+| B113 | 📄 The R Guide | ☐ |  |
+| B114 | 📄 simpleR | ☐ |  |
+| B115 | 📄 R Reference Card | ☐ |  |
+| B116 | 📄 R 参考卡片 v2 | ☐ |  |
+| B117 | 📄 R 时间序列 | ☐ |  |
+| B118 | 📄 R 回归参考 | ☐ |  |
+| B119 | 📄 R 分布参考 | ☐ |  |
+| B120 | 📄 R 包开发参考 | ☐ |  |
+| B121 | 📄 R 数据分析导论 | ☐ |  |
+| B122 | R4DS 习题解答 | ☐ |  |
+| B123 | 📄 An Introduction to S and the Hmisc and Design Librarie | ☐ |  |
+| B124 | 📄 IcebreakeR — Andrew Robinson | ☐ |  |
+| B125 | 📄 An Introduction to R — Longhow Lam | ☐ |  |
+| B126 | 📄 R and Data Mining: Examples and Case Studies — Yanchan | ☐ |  |
+| B127 | 📄 A Student's Guide to R — Nicholas J. Horton, Randall P | ☐ |  |
+| B128 | 📄 Notes on the use of R for psychology experiments and q | ☐ |  |
+| B129 | 📄 R for Windows Users (version 2.0) — Ko-Kang Wang | ☐ |  |
+| B130 | 📄 Building Microsoft Windows Versions of R and R package | ☐ |  |
+| B131 | 📄 A Guide for the Unwilling S User — Patrick Burns | ☐ |  |
+| B132 | 📄 The R language — a short companion — Marc Vandemeulebr | ☐ |  |
+| B133 | 📄 An R companion to 'Experimental Design' — Vikneswaran | ☐ |  |
+| B134 | 📄 A (Not So) Short Introduction to S4 — Christophe Genol | ☐ |  |
+| B135 | 📄 Guide to Credit Scoring in R — Dhruv Sharma | ☐ |  |
+| B136 | 📄 R for Biologists — Marco Martinez | ☐ |  |
+| B137 | 📄 R Commander: An Introduction — Natasha Karp | ☐ |  |
+| B138 | 📄 Matlab® / R Reference — David Hiebeler | ☐ |  |
+| B139 | 📄 An introduction to data cleaning with R — Edwin de Jon | ☐ |  |
+| B140 | 📄 Introduction to visualising spatial data in R — Robin  | ☐ |  |
+| B141 | 📄 R reference card — Jonathan Baron | ☐ |  |
+| B142 | 📄 R reference card data mining — Yanchang Zhao | ☐ |  |
+| B143 | 📄 A (very) short Introduction to R — Paul Torfs and Clau | ☐ |  |
+| B144 | 📄 R reference card — : original by Tom Short, translatio | ☐ |  |
+| B145 | 📄 Frequently asked questions — Sizhe Liu . A collection  | ☐ |  |
+| B146 | 📄 Introduction à R — Julien Barnier, a simple introducti | ☐ |  |
+| B147 | 📄 R Reader — Jörg Groß & Benjamin Peters | ☐ |  |
+| B148 | 📄 Principali tecniche di regressione con R — Vito Ricci | ☐ |  |
+| B149 | 📄 Creare packages per R sotto Windows XP — Fabio Frascat | ☐ |  |
+| B150 | 📄 Analisi econometrica delle serie storiche con R — Serg | ☐ |  |
+| B151 | 📄 El arte de programar en R — Julio Sergio Santana and E | ☐ |  |
+| B152 | 📄 An introduction to R on examples — Viktor Hnatyuk | ☐ |  |
+| B153 | R in Action, 3rd Edition — Robert Kabacoff（base R + tidy | ☐ |  |
+| B154 | An Introduction to R（R 官方入门手册） | ☐ |  |
+| B155 | The R Language Definition（R 语言规范） | ☐ |  |
+| B156 | Writing R Extensions（包开发官方手册） | ☐ |  |
+| B157 | A Chinese translation of the manual "An --> by Guohui Di | ☐ |  |
+| B158 | Uvod u koristenje R-a — Damir Kasum and Tarzan Legovic,  | ☐ |  |
+| B159 | Osnovne naredbe u R-u — Damir Kasum, a quick reference c | ☐ |  |
+| B160 | Cvičení z biostatistiky: Základy práce se softwarem R —  | ☐ |  |
+| B161 | Noter om R — Morten Larsen and Peter Sestoft | ☐ |  |
+| B162 | R language manual in Farsi — Saeed Mousavi | ☐ |  |
+| B163 | SNA in R Tutorial in Farsi — Mohsen Raeesi | ☐ |  |
+| B164 | Special topics with R in Farsi — Saeed Mousavi | ☐ |  |
+| B165 | R Commander: Petit guide pratique — Jean-Philippe Gaudro | ☐ |  |
+| B166 | R pour les débutants — Emmanuel Paradis, the French vers | ☐ |  |
+| B167 | Introduction à la programmation en R, Cinquième édition  | ☐ |  |
+| B168 | Brise Glace-R (ouvrir la voie aux pôles statistiques) —  | ☐ |  |
+| B169 | Aide mémoire R — Mayeul Kauffmann, a reference card in F | ☐ |  |
+| B170 | Four documents by Christophe Genolini: "Petit Manuel de  | ☐ |  |
+| B171 | Lire ; Compter ; Tester... avec R — reading data, univar | ☐ |  |
+| B172 | R, Bonnes pratiques — R, good practices | ☐ |  |
+| B173 | Aide-mémoire de statistique appliquée à la biologie — Ma | ☐ |  |
+| B174 | L'Actuariat avec R — Arthur Charpentier and Christophe D | ☐ |  |
+| B175 | Einführung in R — Günther Sawitzki , lecture notes for a | ☐ |  |
+| B176 | Angewandte Statistik für die biologischen Wissenschaften | ☐ |  |
+| B177 | Μια (πολύ) σύντομη εισαγωγή στην R — Paul Torfs and Clau | ☐ |  |
+| B178 | Lecture Notes for Introduction to R — Konstantinos Fokia | ☐ |  |
+| B179 | R<-...erre, erre...! (Bevezetés az R-nyelv és környzet h | ☐ |  |
+| B180 | Esercitazioni di statistica biomedica — (Alcune note su  | ☐ |  |
+| B181 | Japanese translations of R manuals and help pages by Shi | ☐ |  |
+| B182 | Analiza i prognozowanie szeregow czasowych. Praktyczne w | ☐ |  |
+| B183 | Wprowadzenie do srodowiska R — Lukasz Komsta | ☐ |  |
+| B184 | Przewodnik po pakiecie R — Przemyslaw Biecek . This is t | ☐ |  |
+| B185 | Statystyczna analiza danych z wykorzystaniem programu R  | ☐ |  |
+| B186 | Podstawy statystyki z przykladami w R — Tomasz Gorecki | ☐ |  |
+| B187 | Analiza danych jakosciowych i symbolicznych z wykorzysta | ☐ |  |
+| B188 | Uogólniona miara odległosci GDM w statystycznej analizie | ☐ |  |
+| B189 | Wprowadzenie do R — Artur Suchwalko, Agnieszka Suchwalko | ☐ |  |
+| B190 | Wprowadzenie do R dla programistow innych jezykow — Artu | ☐ |  |
+| B191 | Bioestatística usando R — Colin Robert Beasley . "Introd | ☐ |  |
+| B192 | Tóppicos de Estatística utilizando R — Fernando Itano | ☐ |  |
+| B193 | Guia de instalação do R — Fernando Itano | ☐ |  |
+| B194 | Estatística aplicada à ecologia usando o R — Diogo Borge | ☐ |  |
+| B195 | Introdução ao uso do programa R — Victor Lemes Landeiro | ☐ |  |
+| B196 | R pentru Incepatori — the Romanian version of "R for Beg | ☐ |  |
+| B197 | Nagljadnaja statistika. Ispoljzuem R! — A. B. Shipunov,  | ☐ |  |
+| B198 | R para Principiantes — the Spanish version of "R for Beg | ☐ |  |
+| B199 | Introducción al uso de R y R Commander para el análisis  | ☐ |  |
 
 ## 项目 P
 
@@ -377,7 +383,7 @@
 | P134 | `riskRegression` | ☐ |  |
 | P135 | `rjags` | ☐ |  |
 | P136 | `rmda` | ☐ |  |
-| P137 | `rms` | ☑ | 结构 + Harrell 自查清单精读（同项目） |
+| P137 | `rms` | ☐ |  |
 | P138 | `rpart` | ☐ |  |
 | P139 | `rsample` | ☐ |  |
 | P140 | `rstanarm` | ☐ |  |

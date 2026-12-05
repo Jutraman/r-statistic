@@ -30,6 +30,7 @@
 | 要写方法学段落、按 STROBE/TRIPOD 报告 | `references/09-reporting-standards.md` |
 | 代码风格与工程质量 | `references/10-style-quality.md` |
 | **分类变量编码（哑变量/偏差/多项式）** | `references/11-encoding-contrasts.md` |
+| **因果推断 / 倾向性评分（PSM、IPTW、重叠加权）** | `references/12-causal-inference.md` |
 | 找书 / 找包 / 找视频 | `catalog/books.md`、`catalog/packages.md`、`catalog/videos.md` |
 
 ## 核心决策树（先定方法，再写代码）
@@ -64,7 +65,21 @@
 
 ⚠️ **禁止**：把连续变量按中位数/三分位任意切成组再建模——人为制造信息损失和"最优切点"的 p 值操纵。除外部公认阈值（如 eGFR 60、BMI 25）外，一律优先用连续形式 + RCS。
 
-### 3. 变量筛选怎么做？
+### 3. 数据是观察性的，怎么做混杂控制？
+
+```
+你要估什么效应？
+├── 只是想"调整后的关联" ──────────→ 多因素回归（把混杂放进模型）
+├── 想估"处理效应"，且已测量混杂齐全 ─→ 倾向性评分
+│   ├── 样本量充足、要直观展示平衡 ──→ PSM（MatchIt + cobalt）
+│   ├── 不想丢样本 ──────────────────→ IPTW（注意极端权重）
+│   └── PS 重叠差 / 要最稳 ──────────→ 重叠加权 ATO（权重天然有界）★
+└── 怀疑有未测量混杂 ────────────────→ IV / DID / RDD（本 skill 不覆盖）
+```
+
+⚠️ 无论哪种方法，都要报告**残余混杂**这一局限。详见 `references/12-causal-inference.md`。
+
+### 4. 变量筛选怎么做？
 
 ```
 样本量足够（EPV ≥ 10）→ 全模型（full model）优先，避免 stepwise

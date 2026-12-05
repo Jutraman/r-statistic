@@ -68,6 +68,36 @@
 
 第 3、7 条是**临床统计里极其常见的坑**（NA 导致的长度错位、把协变量当概率喂给 DCA），已在对应 `references/` 中说明。
 
+## 二·补 · 已修复的收录缺陷（2026-12-06 批次 04 发现）
+
+### 缺陷
+
+初次生成 catalog 时，脚本按"`HTTP 200` **且**抓到 `<title>`"判定通过。
+**部分页面标题为空**（PDF、纯跳转页、标题在压缩流较后位置），被静默丢弃。
+
+后果：**两本最重要的方法学著作未进目录**——
+
+| 漏收 | 为什么严重 |
+|---|---|
+| Regression Modeling Strategies（Harrell） | 预测模型与列线图的方法学权威 |
+| Flexible Imputation of Missing Data（van Buuren） | 多重插补的权威 |
+
+批次 04 学习 FIMD 时按关键词检索 catalog 才发现——**这是"学习过程反过来校验索引"的实例**。
+
+### 修复
+
+1. 用改进版验证器（完整读取响应并解压后再解析标题）重验 6 个曾被丢弃的链接，全部 200
+2. 补回 6 条：RMS、FIMD、R in Action 3e、An Introduction to R、The R Language Definition、Writing R Extensions
+3. 全表重新编号并同步各节计数：**193 → 199 条**
+
+### 教训
+
+判定标准不能只依赖"能否解析标题"。对**已知重要的资源**，应额外用关键词反向检索 catalog 做交叉校验：
+
+```bash
+grep -i "关键词" catalog/books.md   # 若为空，说明该资源没被收录
+```
+
 ## 三、未验证 / 局限
 
 | 项 | 状态 | 说明 |
