@@ -162,6 +162,20 @@ tbl_regression(fit, exponentiate = TRUE) |>
   bold_p(t = 0.05) |> bold_labels()
 ```
 
+## T · Bootstrap（batch11 实测）
+
+| 事实 | 内容 |
+|---|---|
+| `boot.ci()` 返回布局 | `normal` 区间在 **2:3**；`basic`/`percent`/`bca` 在 **4:5** |
+| 取错索引的后果 | basic 会取到偏差值（实测得到 1950.97，点估计仅 1.4）且不报错 |
+| BCa 何时失败 | R 太小时加速常数 `a` 估不出 → `estimated adjustment 'a' is NA` |
+| 实测 R 影响 | R=200 失败；R=500 下界 1.200；R=2000 下界 **1.242** |
+| 偏态数据四法差异 | normal 宽 0.41 / perc 0.40 / **bca 0.36**（BCa 最窄且校正偏差） |
+| 对称数据四法差异 | 几乎一致（差 <4%） |
+| AUC：DeLong vs Bootstrap | n≈400 时高度一致（[0.7177,0.8146] vs [0.7155,0.8148]） |
+| 何时该用 Bootstrap | DeLong 覆盖不了的统计量：C-index、NRI、校准斜率、净获益 |
+| R 推荐 | 一般 1000–2000；BCa 发表级 **≥2000**；乐观度校正 200–500 |
+
 ## S · 卡方 vs 精确检验的真实分歧（batch10）
 
 > 两位权威方向相反，因为关注的是**不同的错误**。都真实存在，在 p≈0.05 时最要命。

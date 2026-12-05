@@ -22,7 +22,7 @@
 |---|---|
 | 已学（有落地产出） | **9** |
 | 教材有效进度 | **9/89** ≈ 10% |
-| 已完成批次 | 10 |
+| 已完成批次 | 11 |
 
 ### 批次记录
 
@@ -38,6 +38,7 @@
 | batch08 | epiR 诊断准确性、LR vs PPV 的患病率实测 | ✅ |
 | batch09 | Advanced R 错误处理、SKILL 一致性审校、收尾口径 | ✅ |
 | batch10 | Handbook of Biological Statistics：卡方 vs 精确检验的真实分歧（推翻原有建议） | ✅ |
+| batch11 | boot 包 Bootstrap：5 种区间实测、返回布局坑、R 敏感性 | ✅ |
 
 ## T1 · 临床核心（9）
 

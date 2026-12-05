@@ -128,6 +128,7 @@ license: 内容为原创整理，引用资源版权归原作者
 08-causal.R      DAG 定调整集 → PS 估计 → 平衡诊断 → templates/08-causal.R
 09-meta.R        Meta 合并 + 异质性 + 预测区间 + 森林图 → templates/09-meta.R
 10-diagnostic.R  诊断准确性 + 患病率影响 + ROC 切点 → templates/10-diagnostic.R
+11-bootstrap.R   Bootstrap CI（偏态/复杂统计量/校准斜率）→ templates/11-bootstrap.R
 ```
 
 每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。
