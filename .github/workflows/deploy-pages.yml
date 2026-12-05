@@ -10,9 +10,12 @@ permissions:
   pages: write
   id-token: write
 
+# 注意：Pages 部署不能 cancel-in-progress。
+# 设为 true 时，连续推送会取消仍在进行中的部署，导致 deploy-pages 步骤报错。
+# GitHub 官方 Pages 工作流模板同样使用 false。
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
