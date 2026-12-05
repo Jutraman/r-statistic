@@ -20,9 +20,9 @@
 
 | 指标 | 值 |
 |---|---|
-| 已学（有落地产出） | **8** |
-| 教材有效进度 | **8/89** ≈ 9% |
-| 已完成批次 | 9 |
+| 已学（有落地产出） | **9** |
+| 教材有效进度 | **9/89** ≈ 10% |
+| 已完成批次 | 10 |
 
 ### 批次记录
 
@@ -37,6 +37,7 @@
 | batch07 | The Effect 因果路径、Epi 标准化率、技能包可移植化 | ✅ |
 | batch08 | epiR 诊断准确性、LR vs PPV 的患病率实测 | ✅ |
 | batch09 | Advanced R 错误处理、SKILL 一致性审校、收尾口径 | ✅ |
+| batch10 | Handbook of Biological Statistics：卡方 vs 精确检验的真实分歧（推翻原有建议） | ✅ |
 
 ## T1 · 临床核心（9）
 
@@ -47,7 +48,7 @@
 | B003 | R语言实战医学统计 ⭐ | `T1` | ☑ | 44 章结构 + 编码/RCS/表1/logistic/PSM/PSW |
 | B004 | R语言实战临床预测模型 ⭐ | `T1` | ☑ | 43 章结构 + 校准/C-index/NRI/ROC |
 | B005 | R for Health Data Science ⭐ | `T1` | ☑ | 结构 + 二分/finalfit 章 |
-| B006 | Handbook of Biological Statistics | `T1` | ☐ |  |
+| B006 | Handbook of Biological Statistics | `T1` | ☑ | ch13 小样本检验 + 卡方/精确检验分歧 |
 | B007 | R for Epidemiology | `T1` | ◐ | 仅结构 |
 | B009 | 📄 Analysis of Epidemiological Data Using R and Epicalc | `T1` | ☐ |  |
 | B027 | Statistical Analysis of Clinical Trials | `T1` | ☐ |  |
