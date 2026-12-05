@@ -129,6 +129,7 @@ license: 内容为原创整理，引用资源版权归原作者
 09-meta.R        Meta 合并 + 异质性 + 预测区间 + 森林图 → templates/09-meta.R
 10-diagnostic.R  诊断准确性 + 患病率影响 + ROC 切点 → templates/10-diagnostic.R
 11-bootstrap.R   Bootstrap CI（偏态/复杂统计量/校准斜率）→ templates/11-bootstrap.R
+12-samplesize.R  样本量：Riley 法 / 两组比较 / 诊断精度 → templates/12-samplesize.R
 ```
 
 每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。

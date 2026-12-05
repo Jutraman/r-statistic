@@ -162,6 +162,21 @@ tbl_regression(fit, exponentiate = TRUE) |>
   bold_p(t = 0.05) |> bold_labels()
 ```
 
+## U · 预测模型样本量（batch12 实测）
+
+| 事实 | 内容 |
+|---|---|
+| 权威依据 | Riley et al., BMJ 2020 (10.1136/bmj.m441)；R 包 `pmsampsize` |
+| **EPV 的 V 是错的** | 应为 **EPP**（events per candidate predictor **parameter**） |
+| 为什么 | 三分类变量=2 个 β；样条=多个 β；交互项=额外 β |
+| "候选"的重要性 | 过拟合取决于**考察过**的参数数，不是最终留下的 |
+| 开发 vs 验证 | `pmsampsize` 只算**开发集**；外部验证另有 Riley/Collins 2021–22 三篇 |
+| 参数数影响 | 5→333 / 10→666 / 20→1332 / 30→1998（**线性**） |
+| **预期 C 的影响（反直觉）** | C=0.85→246；C=0.75→333；**C=0.65→982（3 倍）** |
+| 患病率影响 | 5%→n=1073；20%→333；50%→385 |
+| `type="s"` 的参数 | 要 `csrsquared` 或 `nagrsquared`，**不能传 `cstatistic`** |
+| `type="b"/"c"/"s"` 只能选一个 R² 参数 | 同时给 csrsquared 和 cstatistic 会报错 |
+
 ## T · Bootstrap（batch11 实测）
 
 | 事实 | 内容 |
