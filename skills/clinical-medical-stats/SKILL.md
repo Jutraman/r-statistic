@@ -102,7 +102,7 @@ license: 内容为原创整理，引用资源版权归原作者
 
 ⚠️ **stepwise 是审稿雷区**：它导致系数偏倚、CI 过窄、p 值失真。若必须用，须在方法里声明并在验证集中重估。
 
-### 4. 模型怎么评价？（预测模型必做三件套）
+### 5. 模型怎么评价？（预测模型必做三件套）
 
 | 维度 | 指标 | 工具 |
 |---|---|---|
@@ -125,9 +125,9 @@ license: 内容为原创整理，引用资源版权归原作者
 05-prediction.R  列线图 + ROC + 校准 + DCA     → templates/05-prediction.R
 06-report.qmd    Quarto 报告，图表自动生成      → templates/06-report.qmd
 07-contrasts.R   分类变量编码对比（看清系数含义） → templates/07-contrasts.R
-08-causal.R      DAG 定调整集 → PS 估计 → 平衡诊断 → 08-causal.R
-09-meta.R        Meta 合并 + 异质性 + 预测区间 + 森林图 → 09-meta.R
-10-diagnostic.R  诊断准确性 + 患病率影响 + ROC 切点 → 10-diagnostic.R
+08-causal.R      DAG 定调整集 → PS 估计 → 平衡诊断 → templates/08-causal.R
+09-meta.R        Meta 合并 + 异质性 + 预测区间 + 森林图 → templates/09-meta.R
+10-diagnostic.R  诊断准确性 + 患病率影响 + ROC 切点 → templates/10-diagnostic.R
 ```
 
 每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。

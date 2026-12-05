@@ -162,6 +162,19 @@ tbl_regression(fit, exponentiate = TRUE) |>
   bold_p(t = 0.05) |> bold_labels()
 ```
 
+## R · 错误处理（batch09 实测）
+
+| 事实 | 内容 |
+|---|---|
+| `tryCatch()` 行为 | handler 跑完后**退出**代码块，后续语句不执行 |
+| `withCallingHandlers()` 行为 | handler 跑完后**继续**执行后续语句 |
+| 不 muffle 的后果 | 条件仍会冒泡，最终照样打印警告 |
+| 抑制警告 | `invokeRestart("muffleWarning")` |
+| 批量失败兜底 | `fail_with(expr, value)` = `tryCatch(error=function(c) value, expr)` |
+| 按类捕获 | `rlang::abort("class_name", message=, ...)` + `tryCatch(..., class_name = function(e)...)` |
+| 为什么不用文字匹配 | 消息会随版本/语言/标点变化而失效 |
+| 批量原则 | 不中断整批、失败可量化、不吞 warning |
+
 ## Q · 诊断试验（batch08 实测）
 
 | 事实 | 内容 |

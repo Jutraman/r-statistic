@@ -124,6 +124,117 @@ fmt_or <- function(est, lo, hi) {
 }
 ```
 
+## 错误处理（批量分析必备）
+
+> 来源：Advanced R ch8「Conditions」（batch09）+ 实测
+
+### 场景
+
+临床批量分析常要"对 20 个亚组分别拟合模型"。某些亚组可能因样本太少/完全分离而失败。
+**一个失败不该让整批中断**——但你也不能让失败悄无声息。
+
+### 三个信号函数
+
+```r
+stop("...")      # 错误，中断执行
+warning("...")   # 警告，继续但提示
+message("...")   # 消息，仅供提示
+```
+
+### 两个处理器，行为完全不同（实测确认）
+
+| | `tryCatch()` | `withCallingHandlers()` |
+|---|---|---|
+| 触发后 | **退出**当前代码块 | **继续执行**后续语句 |
+| 适合 | 兜底、换条路走 | 打日志、就地修正、压制警告 |
+
+```r
+# tryCatch：handler 跑完后 A 之后的 B 不会执行
+tryCatch({
+  cat("A
+"); stop("boom"); cat("B
+")     # B 不执行
+}, error = function(e) "recovered")
+
+# withCallingHandlers：handler 跑完后继续
+withCallingHandlers({
+  cat("A
+"); warning("w"); cat("B
+")     # B 会执行
+}, warning = function(w) {
+  cat("记日志
+")
+  invokeRestart("muffleWarning")           # 压制掉，否则还会冒泡
+})
+```
+
+**要点**：`withCallingHandlers` 里不调 `invokeRestart("muffleWarning")` 的话，
+处理完仍会向上冒泡（最终仍打印警告）。
+
+### 实用模式：失败时返回默认值
+
+批量跑模型时最有用的一招：
+
+```r
+fail_with <- function(expr, value = NULL) {
+  tryCatch(error = function(cnd) value, expr)
+}
+
+fail_with(log(10), NA_real_)      # 2.302585
+fail_with(log("x"), NA_real_)     # NA（而不是中断）
+```
+
+批量拟合的写法：
+
+```r
+fit_one <- function(sub) {
+  fail_with(
+    glm(event ~ age + bili, data = sub, family = binomial),
+    value = NULL
+  )
+}
+fits <- splits |> map(fit_one)
+ok   <- !map_lgl(fits, is.null)
+message(sprintf("成功 %d / %d 个亚组", sum(ok), length(fits)))
+```
+
+这样**失败可量化**，而不是静默丢样本——后者会让结果偏倚且无人察觉。
+
+### 自定义条件：按"类型"捕获而不是按"文字"
+
+内置错误只有消息文本，靠 `grepl()` 匹配报错文字极其脆弱（版本升级/中英文环境都会变）。
+
+```r
+# 抛出带类别的错误
+check_file <- function(path) {
+  if (!file.exists(path)) {
+    rlang::abort("file_not_found", message = paste("找不到文件:", path), path = path)
+  }
+  path
+}
+
+# 按类别捕获
+tryCatch(
+  check_file("missing.csv"),
+  file_not_found = function(e) {
+    message("缺文件：", e$path)     # 可取自定义元数据
+    NULL
+  }
+)
+```
+
+**好处**：消息可以随便改、可以翻译，捕获逻辑不受影响。
+
+### 临床批量分析的错误处理原则
+
+| 原则 | 理由 |
+|---|---|
+| 单个失败不中断整批 | 否则一个坏亚组毁掉整个分析 |
+| 记录失败的**数量与原因** | 静默丢样本 = 选择偏倚 |
+| 最终报告"成功 N/M" | 让审稿人看到数据完整性 |
+| 不吞掉 warning | 收敛失败、完全分离等常以 warning 形式出现 |
+| 用条件类别而非文字匹配 | 文字匹配在跨版本/跨语言时必坏 |
+
 ## 性能（数据量大时才需要）
 
 ```r
