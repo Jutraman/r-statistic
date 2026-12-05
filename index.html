@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R 学习计划 · 4 周冲刺版</title>
+<style>
+  :root{
+    --blue:#2563eb; --teal:#059669;
+    --amber:#d97706; --amber-bg:#fffbeb;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f8fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:24px 20px 80px}
+  header.hero{
+    background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#059669 100%);
+    color:#fff; border-radius:14px; padding:32px 34px 26px; margin-bottom:24px;
+  }
+  header.hero h1{margin:0 0 6px; font-size:26px; letter-spacing:.5px}
+  header.hero p{margin:0; opacity:.92; font-size:14px}
+  .progress-card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 22px; margin-bottom:24px; box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  .progress-top{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px}
+  .progress-top b{font-size:16px}
+  .bar{height:10px; background:var(--line); border-radius:6px; overflow:hidden; margin-top:10px}
+  .bar>span{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--blue),var(--teal)); border-radius:6px; transition:width .4s}
+  nav.toc{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:12px 22px; margin-bottom:28px; font-size:14px;
+    display:flex; flex-wrap:wrap; gap:6px 18px;
+  }
+  nav.toc a{color:var(--blue); text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:24px 30px; margin-bottom:24px; box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  h2.sec{
+    margin:0 0 16px; font-size:20px; padding-bottom:12px; border-bottom:2px solid var(--line);
+    display:flex; align-items:center; gap:10px;
+  }
+  h2.sec .tag{font-size:12px; font-weight:600; color:#fff; padding:2px 10px; border-radius:20px; white-space:nowrap}
+  .tag.blue{background:var(--blue)} .tag.teal{background:var(--teal)} .tag.gray{background:#64748b}
+  table{width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:14px}
+  th{background:var(--bg); text-align:left; font-weight:600}
+  th,td{border:1px solid var(--line); padding:9px 12px; vertical-align:top}
+  tr:nth-child(even) td{background:#fbfdff}
+  tr.review td{background:var(--amber-bg)}
+  tr.grad td{background:#eff6ff; font-weight:600}
+  .day-cell{white-space:nowrap; font-weight:700}
+  .day-cell input{margin-right:6px; transform:scale(1.25); cursor:pointer; accent-color:var(--teal)}
+  tr.done td{opacity:.55; text-decoration:line-through}
+  tr.done td.day-cell{text-decoration:none}
+  code{background:#f1f5f9; border:1px solid #e2e8f0; border-radius:4px; padding:1px 6px; font-size:13px; font-family:"SF Mono",Menlo,Consolas,monospace}
+  pre{background:#0f172a; color:#e2e8f0; border-radius:10px; padding:14px 18px; overflow:auto; font-size:13px; line-height:1.6}
+  pre code{background:none; border:none; color:inherit; padding:0}
+  ul{padding-left:22px; margin:8px 0}
+  li{margin:4px 0}
+  a.ext{color:var(--blue); word-break:break-all}
+  .warn{background:var(--amber-bg); border-left:4px solid var(--amber); border-radius:0 8px 8px 0; padding:8px 16px; margin:10px 0; font-size:14px}
+  footer{text-align:center; color:var(--muted); font-size:12.5px; margin-top:10px}
+  .backtop{position:fixed; right:22px; bottom:26px; background:var(--blue); color:#fff; width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:20px; box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  @media print{
+    body{background:#fff} .wrap{max-width:100%; padding:0}
+    nav.toc,.backtop{display:none}
+    section{box-shadow:none; border:none; page-break-inside:avoid; border-top:1px solid #ccc}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>R 语言医学统计 · 4 周冲刺计划</h1>
+  <p>R4DS 基础（2 周）→ 阿越临床统计（2 周）&nbsp;·&nbsp;每日 0.5–1h &nbsp;·&nbsp;代码手抄 · 每日作业 · 笔记入脚本注释</p>
+</header>
+
+<div class="progress-card">
+  <div class="progress-top">
+    <b>进度：<span id="doneCount">0</span> / 28 天</b>
+    <span style="color:var(--muted);font-size:13px">勾选每天第一列打卡（本机保存）</span>
+  </div>
+  <div class="bar"><span id="bar"></span></div>
+</div>
+
+<nav class="toc">
+  <a href="#goals">目标</a><a href="#resources">资源</a><a href="#rules">每日规则</a><a href="#structure">目录与命名</a><a href="#w1">第 1 周</a><a href="#w2">第 2 周</a><a href="#w3">第 3 周</a><a href="#w4">第 4 周</a><a href="#grad">毕业标准</a>
+</nav>
+
+<!-- 目标 -->
+<section id="goals">
+  <h2 class="sec">目标</h2>
+  <ul>
+    <li><b>专业</b>：熟悉 R 与临床统计——独立完成「导入 → 清洗 → 检验 → 回归 → 表 1 → 图 → 报告」</li>
+    <li><b>工程</b>：熟悉编程基本能力——规范命名、脚本可整体重跑、代码风格统一</li>
+  </ul>
+</section>
+
+<!-- 资源 -->
+<section id="resources">
+  <h2 class="sec">资源</h2>
+  <h3>基础阶段（第 1–2 周）</h3>
+  <table>
+    <tr><th>资源</th><th>地址</th></tr>
+    <tr><td>R4DS 2e 中文版</td><td><a class="ext" href="https://books-zh-cn.github.io/r4ds-zh-cn/">books-zh-cn.github.io/r4ds-zh-cn</a></td></tr>
+    <tr><td>R4DS 2e 英文原版</td><td><a class="ext" href="https://r4ds.hadley.nz/">r4ds.hadley.nz</a></td></tr>
+    <tr><td>习题解答</td><td><a class="ext" href="https://mine-cetinkaya-rundel.github.io/r4ds-solutions/">mine-cetinkaya-rundel.github.io/r4ds-solutions</a></td></tr>
+  </table>
+  <div class="warn">习题解答站章节号 = 书 +1（书第 3 章 → 站内"4"）。</div>
+  <h3>临床统计阶段（第 3–4 周）</h3>
+  <table>
+    <tr><th>资源</th><th>地址</th></tr>
+    <tr><td>B 站教程（主教程，10 集）</td><td><a class="ext" href="https://www.bilibili.com/video/BV1Hu2nYnEaF/">bilibili.com/video/BV1Hu2nYnEaF</a></td></tr>
+    <tr><td>教材《R语言实战医学统计》</td><td><a class="ext" href="https://ayueme.github.io/R_medical_stat/">ayueme.github.io/R_medical_stat</a></td></tr>
+  </table>
+  <p style="margin:6px 0 0;color:var(--muted)">书配套数据：B 站第 1 集视频说明领取。工具书：<a class="ext" href="https://epirhandbook.com/">Epi R Handbook</a> · <a class="ext" href="https://rc2e.com/">R Cookbook</a>；毕业后：<a class="ext" href="https://ayueme.github.io/R_clinical_model/">临床预测模型</a></p>
+</section>
+
+<!-- 每日规则 -->
+<section id="rules">
+  <h2 class="sec">每日规则</h2>
+  <ul>
+    <li>每日 60 分钟：热身 5' → 学习手抄 25' → 作业 20' → 笔记 10'</li>
+    <li>代码全部手抄；数据文件与建表代码可复制</li>
+    <li>作业优先教材自带：R4DS = 节末 Exercises（每节 ≥ 2 题）；阿越教材无习题 → 书数据复现 + pbc 重做</li>
+    <li>笔记写在当日脚本底部注释：三要点 / 报错 / 疑问</li>
+    <li>从 <code>.Rproj</code> 打开项目；不用 <code>setwd()</code> 与绝对路径；风格见 CODESTYLE.md</li>
+  </ul>
+</section>
+
+<!-- 目录与命名 -->
+<section id="structure">
+  <h2 class="sec">目录与命名</h2>
+<pre><code>R-Statistic/
+├── scripts/    # 每日脚本（主题_YYYYMMDD.R）
+├── data/       # 数据
+└── output/     # 输出（主题_YYYYMMDD.ext）</code></pre>
+  <ul>
+    <li>命名：<code>主题_YYYYMMDD</code>，如 <code>r4ds-ch03-dplyr_20261208.R</code>、<code>table1-pbc_20261226.docx</code></li>
+    <li>脚本头部注释：日期 / 章节 / 目标</li>
+  </ul>
+</section>
+
+<!-- 第 1 周 -->
+<section id="w1">
+  <h2 class="sec">第 1 周 · R4DS 数据科学核心 <span class="tag blue">R4DS</span></h2>
+  <table>
+    <tr><th style="width:76px">打卡</th><th>学习内容</th><th>作业</th></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="1">D1</label></td><td>环境搭建（<code>w1d1_setup.R</code>，先重命名为 <code>setup_日期.R</code>）；Introduction；第 2 章工作流</td><td>第 2 章节末 Exercises</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="2">D2</label></td><td>第 1 章 数据可视化</td><td>各节 Exercises ≥ 2 题</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="3">D3</label></td><td>第 3 章 数据转换（filter / arrange / select）</td><td>节末 Exercises；pbc 筛 stage=3/4 且 age&gt;60</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="4">D4</label></td><td>第 3 章 数据转换（mutate / group_by / summarise）</td><td>节末 Exercises；pbc 按 stage 汇总 age/bili/albumin</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="5">D5</label></td><td>第 4 章代码风格 + 第 5 章数据整洁</td><td>节末 Exercises；按 CODESTYLE.md 重排 D2–D4 脚本</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="6">D6</label></td><td>第 6 章脚本与项目 + 第 7 章数据导入</td><td>节末 Exercises；自造 Excel 读入另存 csv</td></tr>
+    <tr class="review"><td class="day-cell"><label><input type="checkbox" data-day="7">D7</label></td><td>🔁 复盘</td><td>重做 D4 作业；汇总本周笔记</td></tr>
+  </table>
+</section>
+
+<!-- 第 2 周 -->
+<section id="w2">
+  <h2 class="sec">第 2 周 · 进阶整理与报告 <span class="tag blue">R4DS</span></h2>
+  <table>
+    <tr><th style="width:76px">打卡</th><th>学习内容</th><th>作业</th></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="8">D8</label></td><td>第 9 章 图层</td><td>节末 Exercises</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="9">D9</label></td><td>第 10 章 探索性数据分析</td><td>节末 Exercises；pbc 找 bili 离群值</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="10">D10</label></td><td>第 16 章 因子</td><td>节末 Exercises；pbc 的 sex/stage 转因子重排绘图</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="11">D11</label></td><td>第 18 章 缺失值</td><td>节末 Exercises；pbc 缺失概览</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="12">D12</label></td><td>第 19 章 数据连接</td><td>节末 Exercises；患者表 + 检验表合并</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="13">D13</label></td><td>第 28 章 Quarto</td><td>建 report.qmd 渲染 HTML</td></tr>
+    <tr class="grad"><td class="day-cell"><label><input type="checkbox" data-day="14">D14</label></td><td>🎓 R4DS 毕业</td><td>无提示完成「导入 → 清洗 → 汇总 → 3 图 → qmd 渲染」</td></tr>
+  </table>
+</section>
+
+<!-- 第 3 周 -->
+<section id="w3">
+  <h2 class="sec">第 3 周 · 基础统计检验 <span class="tag teal">阿越 · B站 1–7 集</span></h2>
+  <table>
+    <tr><th style="width:76px">打卡</th><th>学习内容</th><th>作业</th></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="15">D15</label></td><td>B 站第 1 集「课程介绍和资料领取」→ 拿书配套数据；教材前言</td><td>整理 data/；记录章节-集数对应</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="16">D16</label></td><td>第 2 集 t 检验 ↔ 教材第 1 章</td><td>书数据复现；pbc 两组 bili 的 t 检验</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="17">D17</label></td><td>第 3 集 方差分析 ↔ 教材第 2 章</td><td>书数据复现；pbc 按 stage 多组比较 + 事后检验</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="18">D18</label></td><td>第 4 集卡方 + 第 5 集更新 ↔ 教材第 4 章</td><td>pbc：sex × stage 卡方 + 构成比图</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="19">D19</label></td><td>第 6 集 CMH 卡方</td><td>pbc：按 sex 分层卡方</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="20">D20</label></td><td>第 7 集 非参数检验 ↔ 教材第 5 章</td><td>pbc：bili 按 stage 秩和检验，与 D17 对比</td></tr>
+    <tr class="review"><td class="day-cell"><label><input type="checkbox" data-day="21">D21</label></td><td>🔁 复盘</td><td>重做 D16 作业；写「参数 vs 非参数」三行注释</td></tr>
+  </table>
+</section>
+
+<!-- 第 4 周 -->
+<section id="w4">
+  <h2 class="sec">第 4 周 · 回归与毕业 <span class="tag teal">阿越 · B站 8–10 集 + 教材</span></h2>
+  <table>
+    <tr><th style="width:76px">打卡</th><th>学习内容</th><th>作业</th></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="22">D22</label></td><td>第 8 集 回归和相关 ↔ 教材第 6 章</td><td>pbc：bili 与 age 相关 + 简单线性回归</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="23">D23</label></td><td>第 9 集 比较两条回归直线</td><td>pbc：按 sex 分组比较（交互项）</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="24">D24</label></td><td>第 10 集 非线性拟合</td><td>pbc：age 与 bili 多项式拟合</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="25">D25</label></td><td>教材第 7 章 三线表</td><td>pbc Table 1 + 导出 Word 到 output/</td></tr>
+    <tr><td class="day-cell"><label><input type="checkbox" data-day="26">D26</label></td><td>教材第 20 章 多元线性回归</td><td>pbc：bili ~ age + sex + albumin</td></tr>
+    <tr class="grad"><td class="day-cell"><label><input type="checkbox" data-day="27">D27</label></td><td>🎓 毕业闭环</td><td>pbc 全流程：清洗 → 检验 → 回归 → 表 1 → 图 → Quarto 报告</td></tr>
+    <tr class="grad"><td class="day-cell"><label><input type="checkbox" data-day="28">D28</label></td><td>🏆 总复盘</td><td>重跑 D27 流程；规划下阶段（临床预测模型书）</td></tr>
+  </table>
+</section>
+
+<!-- 毕业标准 -->
+<section id="grad">
+  <h2 class="sec">毕业标准</h2>
+  <p style="margin:6px 0">陌生数据 2 小时内独立完成「导入 → 清洗 → 检验 → 回归 → 表 1 → 图 → 报告」。</p>
+</section>
+
+<footer>R-Statistic · 源文件 R学习计划.md · 2026-12-05</footer>
+</div>
+
+<a class="backtop" href="#" title="回到顶部">↑</a>
+
+<script>
+(function(){
+  var KEY = 'r-statistic-plan-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+
+  var dayBoxes = document.querySelectorAll('input[data-day]');
+
+  dayBoxes.forEach(function(cb){
+    var k = cb.getAttribute('data-day');
+    if(state[k]){ cb.checked = true; }
+    if(cb.checked){ cb.closest('tr').classList.add('done'); }
+    cb.addEventListener('change', function(){
+      state[this.getAttribute('data-day')] = this.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+      this.closest('tr').classList.toggle('done', this.checked);
+      update();
+    });
+  });
+
+  function update(){
+    var done = 0;
+    dayBoxes.forEach(function(cb){ if(cb.checked) done++; });
+    document.getElementById('doneCount').textContent = done;
+    document.getElementById('bar').style.width = (done / dayBoxes.length * 100) + '%';
+  }
+  update();
+})();
+</script>
+</body>
+</html>

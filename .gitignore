@@ -1,0 +1,14 @@
+# 患者数据绝不入库（毕业项目用真实数据时这行保命）
+data/
+
+# 输出文件
+output/
+
+# R 运行痕迹
+.Rhistory
+.Rapp.history
+.RData
+.Rproj.user/
+
+# macOS
+.DS_Store
