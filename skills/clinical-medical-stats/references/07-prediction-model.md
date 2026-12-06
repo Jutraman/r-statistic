@@ -134,10 +134,14 @@ fit <- lrm(event ~ age + sex + bili + albumin + stage, data = dat, x = TRUE, y =
 # 表观性能
 fit                       # C-index (C 统计量)
 
-# Bootstrap 乐观度校正（必做，B = 200~500）
+# Bootstrap 乐观度校正（必做，B = 200~500；做过变量选择时建议 400+）
 set.seed(2026)
-val <- validate(fit, B = 500, dxy = TRUE)
-# 校正后 C-index = 0.5 + (Dxy 校正值)/2
+val <- validate(fit, B = 500)          # ⚠️ 新版 rms 无 dxy 参数，加了会报 unused argument
+val                                     # 输出含 Dxy / R2 / Intercept / Slope / Emax 等行
+
+# 校正后 C-index = 0.5 + (Dxy 的 index.corrected) / 2
+idx_corrected <- val["Dxy", "index.corrected"]
+c_corrected   <- 0.5 + idx_corrected / 2
 ```
 
 ## 2. Cox 预测模型
@@ -194,7 +198,11 @@ best <- pROC::coords(roc_obj, "best", ret = c("threshold", "sensitivity", "speci
 
 ```r
 library(rms)
-dd <- datadist(train); options(datadist = "dd")
+dd <- datadist(train)
+# ⚠️ 怪癖：datadist 必须能在 globalenv 找到，否则报
+#    "dataset dd not found for options(datadist=)"
+assign("dd", dd, envir = globalenv())
+options(datadist = "dd")
 fit <- lrm(event ~ age + bili + albumin + stage, data = train, x = TRUE, y = TRUE)
 
 cal <- calibrate(fit, method = "boot", B = 500)   # 或 method="crossvalidation"

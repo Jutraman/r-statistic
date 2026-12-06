@@ -11,8 +11,8 @@
 | `catalog/books.md` | **199** 本教材/在线书 | ✅ 全部实测 |
 | `catalog/packages.md` | **191** 个 R 包与生态入口 | ✅ 全部实测 |
 | `catalog/videos.md` | **17** 个视频课程 | ✅ 全部实测 |
-| `references/` | **20** 篇方法论 / 4588 行 | ✅ |
-| `templates/` | **17** 个（16 R + 1 Quarto） | ✅ 全部实测 |
+| `references/` | **22** 篇方法论 | ✅ |
+| `templates/` | **19** 个（18 R + 1 Quarto） | ✅ 全部实测 |
 | `sessions/` | INDEX + KNOWLEDGE + **14 批**学习记录 | ✅ |
 | `VERIFICATION.md` | 验证方法、通过率、已修 bug | ✅ |
 | `INSTALL.md` | 三种用法与平台对照 | ✅ |
@@ -45,6 +45,8 @@
 | 纵向：同数据 GEE vs GLMM 的 OR | 1.304 vs 1.514 |
 | 复杂设计：183 例整群样本的有效样本量 | **34**（DEFF 5.38） |
 | 数据泄漏：AUC | 含泄漏 **1.000** vs 无泄漏 **0.805** |
+| 非劣效样本量 | TrialSize 与手算均为 **200.1**/组（δ=.10） |
+| 亚组交互 | 亚组 HR 0.90 vs 1.11，但交互 **p=0.611** |
 | ML vs LR | LR CV AUC 0.827 > RF 测试 AUC 0.789 |
 
 ### 2.2 链接：逐条实测，抽检复验

@@ -13,6 +13,9 @@ dat <- dat |> tidyr::drop_na(event, age, sex, bili, albumin, stage)
 
 # ---- 0. rms 要求 ------------------------------------------------
 dd <- datadist(dat)
+# ⚠️ rms 的怪癖：datadist 必须能在 globalenv 找到，否则在局部环境报
+#    "dataset dd not found for options(datadist=)"。显式 assign 一次最稳。
+assign("dd", dd, envir = globalenv())
 options(datadist = "dd")
 
 # ---- 1. Logistic 预测模型 ---------------------------------------

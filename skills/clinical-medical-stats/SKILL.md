@@ -45,6 +45,8 @@ license: 内容为原创整理，引用资源版权归原作者
 | 做交互工具或给系统提供模型接口 | `references/18-shiny-api.md` |
 | 用 tidymodels 做机器学习 | `references/19-machine-learning.md` |
 | 临床 ML 专题（不平衡/小样本/SHAP） | `references/20-clinical-ml.md` |
+| **非劣效/等效试验、ITT vs PP** | `references/21-clinical-trials.md` |
+| **亚组分析与效应修饰** | `references/22-subgroup-analysis.md` |
 | 找书 / 找包 / 找视频 | `catalog/books.md`、`catalog/packages.md`、`catalog/videos.md` |
 
 ## 核心决策树（先定方法，再写代码）
@@ -61,6 +63,17 @@ license: 内容为原创整理，引用资源版权归原作者
 ├── 解释（要报调整 OR/HR）──────────→ 统计建模：ref 05 / 07（rms 体系）
 └── 预测（要最高精度）──────────────→ 机器学习：ref 19 / 20（tidymodels）
                                        注意：临床数据上 ML 未必优于 LR
+```
+
+### 0.5 如果这是**干预性研究**（RCT）
+
+```
+优效 / 非劣效 / 等效？     ← 完全不同的假设与样本量公式（ref 21）
+├── 非劣效：H0 是"有劣效"，界值 δ 必须有历史依据
+└── 优效试验 p>0.05 ≠ 等效
+
+要做亚组分析吗？
+└── 必须用**交互检验**，不能比较各亚组 p 值（ref 22）
 ```
 
 ### 1. 结局变量是什么类型？
@@ -134,7 +147,7 @@ license: 内容为原创整理，引用资源版权归原作者
 
 **只报 AUC 不报校准 = 不合格的预测模型论文。**
 
-## 标准工作流（7 步）
+## 标准工作流与模板索引
 
 ```
 00-setup.R       项目骨架、依赖、路径          → templates/00-setup.R
@@ -154,9 +167,27 @@ license: 内容为原创整理，引用资源版权归原作者
 14-complex-survey.R 设计效应/有效样本量/svyglm/整群随机 → templates/14-complex-survey.R
 15-testing.R     testthat 测试 + 断言 + 可追溯 nrow  → templates/15-testing.R
 16-ml-tidymodels.R 拆分→配方→CV→调参→SHAP → templates/16-ml-tidymodels.R
+17-trials-subgroup.R 非劣效样本量 + 交互检验 + 森林图 → templates/17-trials-subgroup.R
+18-shiny-api.R   计算器/API（含 testServer 验证）→ templates/18-shiny-api.R
 ```
 
 **另有 18-shiny-api 的参考代码**（见 `references/18-shiny-api.md`，含 testServer 与 plumber 片段）。
+
+**核心主线（00→06）**：任何项目都走这 7 步。
+
+**按需分支**：
+| 分支 | 模板 |
+|---|---|
+| 编码方案要看清系数含义 | 07 |
+| 观察性数据要做因果 | 08 |
+| 要做 Meta 分析 | 09 |
+| 要做诊断准确性 | 10 |
+| 要给统计量算 CI | 11 |
+| 研究设计阶段算样本量 | 12 |
+| 有纵向/重复测量 | 13 |
+| 有多中心/整群设计 | 14 |
+| 要保证代码可信 | 15 |
+| 要用机器学习 | 16 |
 
 每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。
 
@@ -175,6 +206,8 @@ license: 内容为原创整理，引用资源版权归原作者
 - [ ] **纵向/聚类数据**：说明了相关结构（GEE 的工作相关矩阵 / 混合模型的随机效应），并报 ICC 或 DEFF
 - [ ] **机器学习**：检查过数据泄漏（AUC>0.95 先怀疑）；预处理在每折内完成；测试集只用一次
 - [ ] **可解释性**：若用 SHAP，明确它不是因果
+- [ ] **非劣效/等效试验**：写明设计类型、界值 δ 及其依据；ITT 与 PP 都报
+- [ ] **亚组分析**：用交互检验而非比较 p 值；事后亚组标为探索性
 
 ## 常用最小包集
 
@@ -244,6 +277,8 @@ sessions/
 | **18** | **Shiny 与 API** | 计算器、模型接口、部署与合规 |
 | **19** | **机器学习全流程** | tidymodels、调参、数据泄漏 |
 | **20** | **临床机器学习专题** | 不平衡、小样本、SHAP、TRIPOD+AI |
+| **21** | **临床试验统计** | 非劣效/等效、界值、ITT vs PP、期中分析 |
+| **22** | **亚组分析** | 交互检验、森林图、可信度判据 |
 
 ## 与其他资源的关系
 
