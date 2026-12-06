@@ -49,6 +49,9 @@ license: 内容为原创整理，引用资源版权归原作者
 | **亚组分析与效应修饰** | `references/22-subgroup-analysis.md` |
 | **结局的定义与切点（T 值、eGFR、BMI…）** | `references/23-outcome-definitions.md` |
 | **要做表型分型/无监督聚类** | `references/24-phenotyping-clustering.md` |
+| **选哪个聚类算法（K-means/DBSCAN/GMM…）** | `references/26-clustering-algorithms.md` |
+| **降维：PCA/EFA/t-SNE/UMAP/MCA/FAMD** | `references/27-dimensionality-reduction.md` |
+| **聚类评估与 K 选择** | `references/28-cluster-validation.md` |
 | **CKD 骨代谢（MBD）指标面板与数据坑** | `references/25-ckd-mbd-panel.md` |
 | 找书 / 找包 / 找视频 | `catalog/books.md`、`catalog/packages.md`、`catalog/videos.md` |
 
@@ -99,6 +102,8 @@ license: 内容为原创整理，引用资源版权归原作者
     ① 变量有冗余吗？（共线变量会重复计权 —— CKD 面板实测肾功能 4 重表达）
     ② 样本量够吗？（每变量 10–20 例是底线；46 例最多 6–8 个变量）
     ③ 有稳定性证据吗？（Bootstrap Jaccard / 跨算法 ARI，缺一不可）
+    ④ 簇形状是凸的吗？→ 非凸要用 DBSCAN/谱聚类（ref 26）
+    ⑤ 变量超过 10 个？→ 先降维看清楚（ref 27）
 ```
 
 ⚠️ 聚类"分出来了"≠"分得对"。见 `references/24-phenotyping-clustering.md`。
@@ -196,6 +201,8 @@ license: 内容为原创整理，引用资源版权归原作者
 16-ml-tidymodels.R 拆分→配方→CV→调参→SHAP → templates/16-ml-tidymodels.R
 17-trials-subgroup.R 非劣效样本量 + 交互检验 + 森林图 → templates/17-trials-subgroup.R
 19-phenotyping.R 表型分型：冗余检查→GMM→稳定性→亚型画像 → templates/19-phenotyping.R
+20-clustering-algorithms.R 7 种算法对比 + linkage + DBSCAN 敏感 + 共识 → templates/20-clustering-algorithms.R
+21-dimensionality-reduction.R PCA/EFA/MDS/t-SNE/UMAP/MCA/FAMD → templates/21-dimensionality-reduction.R
 18-shiny-api.R   计算器/API（含 testServer 验证）→ templates/18-shiny-api.R
 ```
 
@@ -239,6 +246,8 @@ license: 内容为原创整理，引用资源版权归原作者
 - [ ] **亚组分析**：用交互检验而非比较 p 值；事后亚组标为探索性
 - [ ] **聚类分型**：报变量冗余检查、最小簇占比、稳定性（Bootstrap Jaccard / ARI）
 - [ ] **聚类标签**：按临床变量排序命名（否则"Cluster 1"含义会漂移）
+- [ ] **聚类评估**：报 K 的确定依据 + 至少一个稳定性数值 + 最小簇占比（<5% 不可信）
+- [ ] **降维**：PCA 前已标准化；t-SNE/UMAP 未用于解释方差
 
 ## 常用最小包集
 
@@ -261,6 +270,10 @@ lme4, geepack, survey, performance
 meta, epiR
 # 表型分型（无监督）
 mclust, cluster, fpc, factoextra, lcmm
+# 聚类算法全谱
+dbscan, e1071, kernlab, kohonen, NbClust, clValid
+# 降维
+FactoMineR, psych, umap, Rtsne, NMF, MASS
 # 机器学习
 tidymodels, ranger, glmnet, xgboost, themis, shapviz
 # 工程
@@ -315,6 +328,9 @@ sessions/
 | **23** | **临床结局定义** | T 值/eGFR/BMI/贫血等标准定义与切点纪律 |
 | **24** | **临床表型分型** | 无监督聚类、K 选择、标签交换、稳定性、LCMM |
 | **25** | **CKD-MBD 指标面板** | 18 项骨代谢指标、共线结构、46 例的现实约束 |
+| **26** | **聚类算法全谱** | K-means/PAM/层次/GMM/DBSCAN/谱/共识，含选型依据 |
+| **27** | **降维与可视化** | PCA/EFA/MDS/t-SNE/UMAP/MCA/FAMD/CA |
+| **28** | **聚类评估与 K 选择** | 内部/外部指标、稳定性、最小簇占比 |
 
 ## 与其他资源的关系
 

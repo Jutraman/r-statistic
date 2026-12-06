@@ -11,8 +11,8 @@
 | `catalog/books.md` | **199** 本教材/在线书 | ✅ 全部实测 |
 | `catalog/packages.md` | **191** 个 R 包与生态入口 | ✅ 全部实测 |
 | `catalog/videos.md` | **17** 个视频课程 | ✅ 全部实测 |
-| `references/` | **25** 篇方法论 | ✅ |
-| `templates/` | **20** 个（19 R + 1 Quarto） | ✅ 全部实测 |
+| `references/` | **28** 篇方法论 | ✅ |
+| `templates/` | **22** 个（21 R + 1 Quarto） | ✅ 全部实测 |
 | `sessions/` | INDEX + KNOWLEDGE + **14 批**学习记录 | ✅ |
 | `VERIFICATION.md` | 验证方法、通过率、已修 bug | ✅ |
 | `INSTALL.md` | 三种用法与平台对照 | ✅ |
@@ -49,6 +49,7 @@
 | 亚组交互 | 亚组 HR 0.90 vs 1.11，但交互 **p=0.611** |
 | **实战验证** | NHANES 骨质疏松 3127 例：C-index=AUC=0.858、DEFF=1.31 |
 | **CKD-MBD 实证** | 46 例队列：肾功能四重表达（r 0.71–0.89）、钙磷乘积≡血磷（0.97） |
+| **无监督实测** | 非凸数据：K-means ARI 0.078 vs DBSCAN 0.819（差 10 倍） |
 | ML vs LR | LR CV AUC 0.827 > RF 测试 AUC 0.789 |
 
 ### 2.2 链接：逐条实测，抽检复验
