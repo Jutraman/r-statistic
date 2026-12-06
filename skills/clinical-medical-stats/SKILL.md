@@ -48,6 +48,8 @@ license: 内容为原创整理，引用资源版权归原作者
 | **非劣效/等效试验、ITT vs PP** | `references/21-clinical-trials.md` |
 | **亚组分析与效应修饰** | `references/22-subgroup-analysis.md` |
 | **结局的定义与切点（T 值、eGFR、BMI…）** | `references/23-outcome-definitions.md` |
+| **要做表型分型/无监督聚类** | `references/24-phenotyping-clustering.md` |
+| **CKD 骨代谢（MBD）指标面板与数据坑** | `references/25-ckd-mbd-panel.md` |
 | 找书 / 找包 / 找视频 | `catalog/books.md`、`catalog/packages.md`、`catalog/videos.md` |
 
 ## 核心决策树（先定方法，再写代码）
@@ -87,6 +89,19 @@ license: 内容为原创整理，引用资源版权归原作者
 要做亚组分析吗？
 └── 必须用**交互检验**，不能比较各亚组 p 值（ref 22）
 ```
+
+### 0.8 如果你要做「表型分型」（无监督）
+
+```
+你有预设分组吗？
+├── 有 → 用预设分组做有监分析
+└── 没有 → 无监督聚类（ref 24），但先答三个问题：
+    ① 变量有冗余吗？（共线变量会重复计权 —— CKD 面板实测肾功能 4 重表达）
+    ② 样本量够吗？（每变量 10–20 例是底线；46 例最多 6–8 个变量）
+    ③ 有稳定性证据吗？（Bootstrap Jaccard / 跨算法 ARI，缺一不可）
+```
+
+⚠️ 聚类"分出来了"≠"分得对"。见 `references/24-phenotyping-clustering.md`。
 
 ### 1. 结局变量是什么类型？
 
@@ -180,6 +195,7 @@ license: 内容为原创整理，引用资源版权归原作者
 15-testing.R     testthat 测试 + 断言 + 可追溯 nrow  → templates/15-testing.R
 16-ml-tidymodels.R 拆分→配方→CV→调参→SHAP → templates/16-ml-tidymodels.R
 17-trials-subgroup.R 非劣效样本量 + 交互检验 + 森林图 → templates/17-trials-subgroup.R
+19-phenotyping.R 表型分型：冗余检查→GMM→稳定性→亚型画像 → templates/19-phenotyping.R
 18-shiny-api.R   计算器/API（含 testServer 验证）→ templates/18-shiny-api.R
 ```
 
@@ -221,6 +237,8 @@ license: 内容为原创整理，引用资源版权归原作者
 - [ ] **可解释性**：若用 SHAP，明确它不是因果
 - [ ] **非劣效/等效试验**：写明设计类型、界值 δ 及其依据；ITT 与 PP 都报
 - [ ] **亚组分析**：用交互检验而非比较 p 值；事后亚组标为探索性
+- [ ] **聚类分型**：报变量冗余检查、最小簇占比、稳定性（Bootstrap Jaccard / ARI）
+- [ ] **聚类标签**：按临床变量排序命名（否则"Cluster 1"含义会漂移）
 
 ## 常用最小包集
 
@@ -241,6 +259,8 @@ dagitty, MatchIt, cobalt, PSweight
 lme4, geepack, survey, performance
 # Meta / 诊断
 meta, epiR
+# 表型分型（无监督）
+mclust, cluster, fpc, factoextra, lcmm
 # 机器学习
 tidymodels, ranger, glmnet, xgboost, themis, shapviz
 # 工程
@@ -293,6 +313,8 @@ sessions/
 | **21** | **临床试验统计** | 非劣效/等效、界值、ITT vs PP、期中分析 |
 | **22** | **亚组分析** | 交互检验、森林图、可信度判据 |
 | **23** | **临床结局定义** | T 值/eGFR/BMI/贫血等标准定义与切点纪律 |
+| **24** | **临床表型分型** | 无监督聚类、K 选择、标签交换、稳定性、LCMM |
+| **25** | **CKD-MBD 指标面板** | 18 项骨代谢指标、共线结构、46 例的现实约束 |
 
 ## 与其他资源的关系
 
