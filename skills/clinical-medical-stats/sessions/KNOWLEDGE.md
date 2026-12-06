@@ -162,6 +162,21 @@ tbl_regression(fit, exponentiate = TRUE) |>
   bold_p(t = 0.05) |> bold_labels()
 ```
 
+## Z · 实战验证发现（batch16，NHANES 骨质疏松）
+
+| 发现 | 内容 |
+|---|---|
+| **包冲突（静默）** | `rms` 掩盖 `survey::calibrate`；`Hmisc` 掩盖 `survey::deff` |
+| 检测 | `conflicted::conflict_scout()` 或 `environmentName(environment(f))` |
+| **标准化陷阱** | 用本队列自身人口结构作标准 → 标化前后完全相同（**不报错**） |
+| 自查 | 标化率 == 粗率 → 标准人口选错了 |
+| **T 值与 Z 值** | T 比年轻成人（诊断用）；Z 比同龄（儿童/绝经前女性用） |
+| T 值公式 | `(BMD − 年轻成人均值) / 年轻成人 SD`；参考人群 = 20–29 岁健康女性 |
+| **NHANES DXA 限制** | 2017–18 只测 40+；2005–06 测 8+ → 本期无法自建年轻参考人群 |
+| 实测数值 | 2005–06 年轻白人女性 n=135，均值 0.8631，SD 0.1058 g/cm² |
+| **C-index=AUC 再验证** | 实测 0.858 = 0.858，完全一致 |
+| EPP 实测 | race 6 类计 5 个哑变量，8 个参数 → EPP 37.9（若误按 4 变量会算成 75） |
+
 ## Y · rms 的环境怪癖（batch15 实测）
 
 | 事实 | 内容 |

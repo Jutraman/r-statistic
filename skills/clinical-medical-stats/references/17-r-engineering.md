@@ -253,6 +253,81 @@ jobs:
 | L4 可交付 | 重复使用的函数已抽成函数/包；有 `README` 说明怎么跑 |
 | 通用 | 没有静默丢数据的步骤（每步 `nrow()` 可追溯） |
 
+## 8.5 包冲突自查（静默错误的常见来源）★
+
+**这是最危险的一类 bug**：函数被同名函数掩盖，代码照跑，结果错，**不报错**。
+
+### 8.5.1 临床分析里真实存在的冲突（实测）
+
+加载 `rms` + `Hmisc` + `survey` 时：
+
+```
+rms    掩盖 survey::calibrate
+Hmisc  掩盖 survey::deff
+```
+
+后果：
+- 想用 `survey::calibrate`（复杂设计的校准）→ 实际调到 `rms::calibrate`（模型校准）
+- 想用 `survey::deff`（设计效应）→ 实际调到 `Hmisc::deff`（分布函数）
+
+**两者都不报错，只是结果不对。**
+
+其他常见冲突：
+
+| 函数 | 冲突方 |
+|---|---|
+| `select` | `dplyr` vs `MASS` vs `Hmisc` |
+| `filter` | `dplyr` vs `stats` |
+| `lag` | `dplyr` vs `stats` |
+| `recode` | `dplyr` vs `car` |
+| `count` | `dplyr` vs `plyr` |
+| `cluster` | `rms` vs `survival` |
+| `summarize` | `dplyr` vs `Hmisc` |
+
+### 8.5.2 三种自查方法
+
+```r
+# ① 加载后立即看提示（被掩盖的函数会打印在 Conflicts 段）
+library(rms)
+#> The following objects are masked from 'package:survey':
+#>     calibrate
+
+# ② 程序化列出当前所有冲突
+conflicted::conflict_scout()          # 最清楚
+
+# ③ 查某个函数到底来自哪个包
+find("calibrate")                      # 在 search() 里的位置
+getAnywhere("calibrate")               # 所有同名定义
+environmentName(environment(calibrate))# 实际生效的那个来自哪
+```
+
+### 8.5.3 三种解法
+
+| 方法 | 适用 |
+|---|---|
+| **显式命名空间** `survey::deff(x)` | 最直接，推荐 |
+| 调整加载顺序（后加载的赢） | 脆弱，不推荐 |
+| 用 `conflicted` 包强制报错 | 项目级最稳 |
+
+```r
+# 项目级：让冲突直接报错，而不是静默选一个
+library(conflicted)
+conflict_prefer("calibrate", "rms")
+conflict_prefer("deff", "survey")
+```
+
+### 8.5.4 纪律
+
+> **凡是同时加载 ≥2 个统计包，第一次用到某个函数时，先确认它来自哪个包。**
+
+可以用一行检查：
+
+```r
+stopifnot(identical(environmentName(environment(deff)), "survey"))
+```
+
+或在脚本开头统一声明偏好（`conflicted`），比事后排查省事得多。
+
 ## 9. 常见错误
 
 | 错误 | 后果 |
@@ -263,4 +338,5 @@ jobs:
 | 不 profiling 就优化 | 优化错地方 |
 | 到处并行 | 启动开销 > 收益，且丢可复现性 |
 | 一次分析也建包 | 过度工程 |
+| **同时加载多个统计包但不查冲突** | 静默调到错误的函数，结果错但不报错 |
 | 依赖写死在脚本里的 `install.packages` | 换环境失败 |

@@ -11,7 +11,7 @@
 | `catalog/books.md` | **199** 本教材/在线书 | ✅ 全部实测 |
 | `catalog/packages.md` | **191** 个 R 包与生态入口 | ✅ 全部实测 |
 | `catalog/videos.md` | **17** 个视频课程 | ✅ 全部实测 |
-| `references/` | **22** 篇方法论 | ✅ |
+| `references/` | **23** 篇方法论 | ✅ |
 | `templates/` | **19** 个（18 R + 1 Quarto） | ✅ 全部实测 |
 | `sessions/` | INDEX + KNOWLEDGE + **14 批**学习记录 | ✅ |
 | `VERIFICATION.md` | 验证方法、通过率、已修 bug | ✅ |
@@ -47,6 +47,7 @@
 | 数据泄漏：AUC | 含泄漏 **1.000** vs 无泄漏 **0.805** |
 | 非劣效样本量 | TrialSize 与手算均为 **200.1**/组（δ=.10） |
 | 亚组交互 | 亚组 HR 0.90 vs 1.11，但交互 **p=0.611** |
+| **实战验证** | NHANES 骨质疏松 3127 例：C-index=AUC=0.858、DEFF=1.31 |
 | ML vs LR | LR CV AUC 0.827 > RF 测试 AUC 0.789 |
 
 ### 2.2 链接：逐条实测，抽检复验
