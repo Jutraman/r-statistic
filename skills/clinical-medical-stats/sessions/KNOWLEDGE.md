@@ -162,6 +162,40 @@ tbl_regression(fit, exponentiate = TRUE) |>
   bold_p(t = 0.05) |> bold_labels()
 ```
 
+## V · 纵向与复杂设计（batch14 实测）
+
+| 事实 | 内容 |
+|---|---|
+| **GEE vs GLMM 的 OR 不同** | 同一数据：GEE smoke OR=1.304，GLMM OR=1.514 |
+| 规律 | 非线性链接下 **GLMM 的 OR 总是更远离 1**（marginal attenuation） |
+| 两者含义 | GEE = 总体平均；GLMM = 个体条件，**不能混说** |
+| GEE 聚类数要求 | 稳健 SE 依赖大样本，**聚类 <10–15 不可靠** |
+| GEE 缺失 | 完整案例分析；MAR 下有偏（需 IPW 或先插补） |
+| 混合模型缺失 | 似然法在 **MAR 下无偏** |
+| `QIC(g)` 返回 | 命名数值向量，取 `unname(QIC(g)["QIC"])` |
+| `svydesign` 必须设 | `nest = TRUE`（聚类嵌套于层内时），否则报错 |
+| **实测 DEFF** | 183 例整群样本 DEFF=5.38 → **有效样本量仅 34** |
+| 朴素 SE 低估 | 复杂 SE 18.13 vs 朴素 7.82（低估 2.3 倍） |
+| 整群随机样本量放大 | `DEFF = 1 + (m−1)×ICC`；m=50, ICC=0.05 → 放大 3.45 倍 |
+| `svyglm` 二分类 | 用 `quasibinomial()`，不能用 `binomial()` |
+| svyglm 变量检验 | 用 `regTermTest()`，**不能 `anova()`** |
+
+## W · 机器学习（batch14 实测）
+
+| 事实 | 内容 |
+|---|---|
+| **数据泄漏实测** | 特征里留 `status` → AUC **1.000**；去掉后 **0.805** |
+| 泄漏信号 | 临床数据 AUC > 0.95 先怀疑泄漏 |
+| **ML vs LR 实测** | LR 交叉验证 AUC 0.827；RF 测试集 AUC 0.789（**LR 更好**） |
+| **SMOTE 实测** | AUC 不变（0.827→0.827）；Sens 0.591→0.687，Spec 0.920→0.851 |
+| SMOTE 本质 | 不提升判别力，只把决策点往"多报阳性"推 |
+| 保存模型 | 保存 **workflow**（含配方），不能只保存模型对象 |
+| `fit_resamples` 限制 | 有 `tune()` 参数会报错，须用 `tune_grid()` |
+| `sv_importance(kind="no")` | 返回**命名数值向量**，不是数据框 |
+| shapviz 支持 | xgboost/lightgbm 原生；**ranger 不支持**（需 kernelshap） |
+| SHAP 实测重要性 | bili 1.416 > protime 1.082 > age 0.673 > albumin 0.407 > platelet 0.294 |
+| SHAP ≠ 因果 | 解释"模型为何这样预测"，不是"变量如何影响结局" |
+
 ## U · 预测模型样本量（batch12 实测）
 
 | 事实 | 内容 |

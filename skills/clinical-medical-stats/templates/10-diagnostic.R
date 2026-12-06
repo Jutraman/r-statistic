@@ -37,13 +37,13 @@ cat(sprintf("LR-       : %.3f   ← 不依赖患病率\n", get_stat("lr.neg")))
 cat(sprintf("约登指数  : %.3f\n", get_stat("youden")))
 
 # ---- 3. 患病率对 PPV/NPV 的影响（核心演示）------------------------
-sens <- get_stat("se"); spec <- get_stat("sp"); N <- 10000
+se_val <- get_stat("se"); sp_val <- get_stat("sp"); N <- 10000
 cat("\n=== 同一检验在不同患病率下（Se/Sp 不变）===\n")
 cat(sprintf("%-8s %7s %7s %8s %8s\n", "患病率", "PPV", "NPV", "LR+", "LR-"))
 for (prev in c(0.005, 0.01, 0.05, 0.10, 0.30, 0.50)) {
   D  <- round(N * prev); ND <- N - D
-  tp <- round(D * sens); fn <- D - tp
-  fp <- round(ND * (1 - spec)); tn <- ND - fp
+  tp <- round(D * se_val); fn <- D - tp
+  fp <- round(ND * (1 - sp_val)); tn <- ND - fp
   dd <- epi.tests(matrix(c(tp, fp, fn, tn), nrow = 2, byrow = TRUE), digits = 4)$detail
   g  <- function(k) dd$est[dd$statistic == k]
   cat(sprintf("%-8s %7.3f %7.3f %8.2f %8.3f\n",

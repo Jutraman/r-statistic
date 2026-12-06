@@ -56,12 +56,21 @@ c("tidyverse", "gtsummary", "survival", "rms", "pROC", "mice", "naniar")
 
 ```r
 c("tidyverse","janitor","gtsummary","flextable","survival","survminer",
-  "pROC","rms","mice","naniar","emmeans",
+  "pROC","rms","mice","naniar","emmeans","pmsampsize",
   "ResourceSelection",   # hoslem.test()
   "broom.helpers",       # gtsummary::add_global_p() 需要 >=1.20.0
   "parameters",          # 同上
   "dagitty",             # DAG 调整集
-  "meta")                # Meta 分析
+  "meta",                # Meta 分析
+  "epiR",                # 诊断准确性
+  # 纵向与复杂设计
+  "lme4","geepack","survey","performance",
+  # 机器学习
+  "tidymodels","ranger","glmnet","xgboost","themis","shapviz",
+  # 工程
+  "testthat","profvis","future","furrr",
+  # 交付
+  "shiny","plumber")
 ```
 
 > 这几个"隐式依赖"是被实测逼出来的：不装会在分析跑到一半才报错。

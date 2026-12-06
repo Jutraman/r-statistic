@@ -55,6 +55,34 @@
 | `05-prediction.R` | ✅ | `lrm` + Bootstrap 校正 C-index + 校准曲线 + 列线图 + DCA + Cox 列线图 | 5 张图 |
 | `06-report.qmd` | ⚠️ 部分 | **qmd 内 R 代码块全部执行通过**；但本机未装 Quarto CLI，**整篇渲染未验证** | — |
 
+### 批次 14 · 能力扩展后的全量复测
+
+本机（R 4.6.1）**16 个 R 模板 + 1 个 Quarto 模板全部通过**：
+
+```
+✅ 00–12（原有 13 个）
+✅ 13-longitudinal   GEE vs GLMM / ICC / 工作相关结构
+✅ 14-complex-survey DEFF / 有效样本量 / svyglm / 整群随机放大
+✅ 15-testing        testthat / 断言 / 可追溯 nrow
+✅ 16-ml-tidymodels  拆分→配方→CV→调参→SHAP
+```
+
+**过程中抓到的真实问题**：
+
+| 问题 | 现象 | 修复 |
+|---|---|---|
+| **跨模板变量污染** | 全量连跑时 `16` 报 `metric_set()` 参数不是函数 | `10-diagnostic.R` 曾定义全局 `sens`/`spec` 数值 → 16 改用 `yardstick::sens` 并给 10 的变量改名 |
+| testthat 断言写错 | `expect_equal(se, 0)` 失败，实际是 `0/0 = NaN` | 改为 `expect_true(is.nan(se))`，并把这个边界写成教学点 |
+| `svydesign` 报错 | "Clusters not nested in strata" | 必须 `nest = TRUE` |
+| `QIC()` 取值 | `$QIC` 不存在 | 返回命名数值向量，用 `unname(QIC(g)["QIC"])` |
+| `sv_importance(kind="no")` | 以为是数据框 | 实为**命名数值向量** |
+| shapviz 不支持 ranger | "No default method available" | 改用 xgboost 引擎（原生支持） |
+| `fit_resamples` 带 tune() | 报 "Please use tune_grid" | 有调参参数必须用 `tune_grid()` |
+
+**跨模板污染这条最值得记**：单独跑每个模板都通过，**全量连跑才暴露**。
+原因是 R 的全局环境被前一个脚本污染——这在真实项目里也常见
+（多个脚本 `source()` 到同一 session）。
+
 ### 补充：全量模板复测（批次 05）
 
 在 R 4.6.1 上装齐 `rms` / `pROC` / `dcurves` / `flextable` / `naniar` /

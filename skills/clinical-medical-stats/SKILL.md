@@ -1,6 +1,6 @@
 ---
 name: clinical-medical-stats
-description: 临床医学统计与 R 语言实操技能包。用于把临床数据变成可投稿的统计结果：数据清洗与编码、基线表(Table 1)、检验选择、回归建模、生存分析、临床预测模型(列线图/ROC/校准/DCA)、缺失数据多重插补、因果推断与倾向性评分、Meta 分析，以及 STROBE/TRIPOD 报告规范。当任务涉及临床/医学数据的统计分析、R 代码编写、统计方法选择或论文统计结果撰写时使用。
+description: 临床医学统计 + R 工程 + 机器学习的一体化技能包。覆盖：数据清洗与编码、基线表(Table 1)、检验选择、回归、生存分析、临床预测模型(列线图/ROC/校准/DCA)、缺失插补、因果推断与倾向性评分、Meta 分析、诊断准确性、标准化率；纵向/重复测量(GEE/混合模型)、复杂设计与整群随机；R 工程(测试/调试/性能/并行/包开发/CI)；Shiny 与 API 交付；tidymodels 机器学习全流程与临床 ML 专题(不平衡/小样本/SHAP/TRIPOD+AI)；STROBE/TRIPOD 报告规范。当任务涉及临床数据的统计分析、R 代码编写与工程化、统计方法选择、预测/机器学习建模或论文统计撰写时使用。
 license: 内容为原创整理，引用资源版权归原作者
 ---
 
@@ -39,9 +39,29 @@ license: 内容为原创整理，引用资源版权归原作者
 | **因果推断 / 倾向性评分（PSM、IPTW、重叠加权）** | `references/12-causal-inference.md` |
 | **Meta 分析（合并/异质性/预测区间）** | `references/13-meta-analysis.md` |
 | **诊断试验准确性（Se/Sp/PPV/NPV/LR）** | `references/14-diagnostic-accuracy.md` |
+| 同一患者多时点随访 | `references/15-longitudinal-models.md` |
+| 多中心 / 整群随机 / 抽样调查 | `references/16-complex-designs.md` |
+| 写测试、调试、性能、打包、CI | `references/17-r-engineering.md` |
+| 做交互工具或给系统提供模型接口 | `references/18-shiny-api.md` |
+| 用 tidymodels 做机器学习 | `references/19-machine-learning.md` |
+| 临床 ML 专题（不平衡/小样本/SHAP） | `references/20-clinical-ml.md` |
 | 找书 / 找包 / 找视频 | `catalog/books.md`、`catalog/packages.md`、`catalog/videos.md` |
 
 ## 核心决策树（先定方法，再写代码）
+
+### 0. 先看数据结构（决定用哪套方法）
+
+```
+观测之间独立吗？
+├── 不独立：同一患者多时点 ──────────→ ref 15（GEE / 混合模型）
+├── 不独立：同一中心/整群 ──────────→ ref 16（复杂设计 / 混合模型）
+└── 独立 ────────────────────────────→ 继续往下
+
+你是在"解释"还是在"预测"？
+├── 解释（要报调整 OR/HR）──────────→ 统计建模：ref 05 / 07（rms 体系）
+└── 预测（要最高精度）──────────────→ 机器学习：ref 19 / 20（tidymodels）
+                                       注意：临床数据上 ML 未必优于 LR
+```
 
 ### 1. 结局变量是什么类型？
 
@@ -130,7 +150,13 @@ license: 内容为原创整理，引用资源版权归原作者
 10-diagnostic.R  诊断准确性 + 患病率影响 + ROC 切点 → templates/10-diagnostic.R
 11-bootstrap.R   Bootstrap CI（偏态/复杂统计量/校准斜率）→ templates/11-bootstrap.R
 12-samplesize.R  样本量：Riley 法 / 两组比较 / 诊断精度 → templates/12-samplesize.R
+13-longitudinal.R GEE vs 混合模型 + ICC + 工作相关结构 → templates/13-longitudinal.R
+14-complex-survey.R 设计效应/有效样本量/svyglm/整群随机 → templates/14-complex-survey.R
+15-testing.R     testthat 测试 + 断言 + 可追溯 nrow  → templates/15-testing.R
+16-ml-tidymodels.R 拆分→配方→CV→调参→SHAP → templates/16-ml-tidymodels.R
 ```
+
+**另有 18-shiny-api 的参考代码**（见 `references/18-shiny-api.md`，含 testServer 与 plumber 片段）。
 
 每步的产物落 `output/`，文件名 `主题_YYYYMMDD.ext`；脚本可**从零整体重跑**。
 
@@ -146,22 +172,35 @@ license: 内容为原创整理，引用资源版权归原作者
 - [ ] 样本量/EPV 已核对，未过拟合还硬报性能
 - [ ] 图：坐标轴有单位、配色考虑色盲、导出 300 dpi
 - [ ] 代码可重跑，不含 `setwd()` 与绝对路径
+- [ ] **纵向/聚类数据**：说明了相关结构（GEE 的工作相关矩阵 / 混合模型的随机效应），并报 ICC 或 DEFF
+- [ ] **机器学习**：检查过数据泄漏（AUC>0.95 先怀疑）；预处理在每折内完成；测试集只用一次
+- [ ] **可解释性**：若用 SHAP，明确它不是因果
 
 ## 常用最小包集
 
 ```r
 # 数据
 tidyverse, janitor, haven, readxl
-# 表
-gtsummary, flextable, gt
+# 表与报告
+gtsummary, flextable, gt, quarto, patchwork, ggsci
 # 统计
-rms, survival, survminer, pROC, cmprsk, emmeans
+rms, survival, survminer, pROC, cmprsk, emmeans, effectsize
 # 缺失
 mice, naniar
 # 预测/验证
-rms, dcurves, boot, riskRegression
-# 报告
-quarto, patchwork, ggsci
+dcurves, boot, riskRegression, pmsampsize
+# 因果
+dagitty, MatchIt, cobalt, PSweight
+# 纵向 / 复杂设计
+lme4, geepack, survey, performance
+# Meta / 诊断
+meta, epiR
+# 机器学习
+tidymodels, ranger, glmnet, xgboost, themis, shapviz
+# 工程
+testthat, profvis, future, furrr, renv
+# 交付
+shiny, plumber
 ```
 
 完整清单与用途见 `catalog/packages.md`（189 项，均已实测）。
@@ -180,6 +219,31 @@ sessions/
 `KNOWLEDGE.md` 是**性价比最高的文件**——里面全是"踩过才知道"的硬事实
 （`glm` 删 NA 导致长度不匹配、`MASS::select` 掩盖 `dplyr::select` 等）。
 新人上手先读它，能省掉大量试错。
+
+## 参考文档全表（20 篇）
+
+| # | 主题 | 一句话 |
+|---|---|---|
+| 01 | 工作流与工程化 | 项目骨架、renv、可重跑 |
+| 02 | 数据准备 | 导入、类型、编码、宽长表、合并 |
+| 03 | 基线表 Table 1 | gtsummary / compareGroups / finalfit |
+| 04 | 描述与推断 | 检验选择、效应量、Bootstrap、标准化率 |
+| 05 | 回归 | 线性/logistic/有序/多项/泊松、结果表 |
+| 06 | 生存分析 | KM / Cox / 竞争风险 / RMST / 时依 |
+| 07 | 预测模型 | 列线图/ROC/校准/DCA/C-index/NRI/样本量 |
+| 08 | 缺失数据 | MCAR/MAR/MNAR、MICE、CCA 等价性 |
+| 09 | 报告规范 | STROBE/TRIPOD、术语纠正、图表规范 |
+| 10 | 代码风格与质量 | 命名、结构、错误处理 |
+| 11 | 分类变量编码 | 哑变量/偏差/多项式 |
+| 12 | 因果推断 | DAG、PSM、IPTW、重叠加权 |
+| 13 | Meta 分析 | 合并、异质性、预测区间 |
+| 14 | 诊断准确性 | Se/Sp/PPV/NPV/LR、患病率影响 |
+| **15** | **纵向与重复测量** | GEE vs 混合模型、ICC、收敛问题 |
+| **16** | **复杂设计与整群随机** | DEFF、有效样本量、svyglm |
+| **17** | **R 工程能力** | 测试、调试、性能、并行、包开发、CI |
+| **18** | **Shiny 与 API** | 计算器、模型接口、部署与合规 |
+| **19** | **机器学习全流程** | tidymodels、调参、数据泄漏 |
+| **20** | **临床机器学习专题** | 不平衡、小样本、SHAP、TRIPOD+AI |
 
 ## 与其他资源的关系
 

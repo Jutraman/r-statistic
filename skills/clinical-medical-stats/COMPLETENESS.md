@@ -11,9 +11,9 @@
 | `catalog/books.md` | **199** 本教材/在线书 | ✅ 全部实测 |
 | `catalog/packages.md` | **191** 个 R 包与生态入口 | ✅ 全部实测 |
 | `catalog/videos.md` | **17** 个视频课程 | ✅ 全部实测 |
-| `references/` | **14** 篇方法论 / 3251 行 | ✅ |
-| `templates/` | **12** 个可运行脚本 | ✅ 全部实测 |
-| `sessions/` | INDEX + KNOWLEDGE + **11 批**学习记录 / 2152 行 | ✅ |
+| `references/` | **20** 篇方法论 / 4588 行 | ✅ |
+| `templates/` | **17** 个（16 R + 1 Quarto） | ✅ 全部实测 |
+| `sessions/` | INDEX + KNOWLEDGE + **14 批**学习记录 | ✅ |
 | `VERIFICATION.md` | 验证方法、通过率、已修 bug | ✅ |
 | `INSTALL.md` | 三种用法与平台对照 | ✅ |
 
@@ -21,13 +21,14 @@
 
 ### 2.1 代码：全部实际运行过
 
-**11 个 R 模板 + 1 个 Quarto 模板的代码块**，在 **R 4.6.1** 上端到端跑通，
-产出 12 个文件（图 + 表）。
+**16 个 R 模板 + 1 个 Quarto 模板的代码块**，在 **R 4.6.1** 上端到端跑通。
 
 ```
-✅ 00-setup  ✅ 01-clean  ✅ 02-table1  ✅ 03-regression  ✅ 04-survival
-✅ 05-prediction  ✅ 06-report(qmd 代码块)  ✅ 07-contrasts  ✅ 08-causal
-✅ 09-meta  ✅ 10-diagnostic  ✅ 11-bootstrap
+✅ 00-setup   ✅ 01-clean     ✅ 02-table1     ✅ 03-regression
+✅ 04-survival ✅ 05-prediction ✅ 06-report(qmd) ✅ 07-contrasts
+✅ 08-causal  ✅ 09-meta      ✅ 10-diagnostic ✅ 11-bootstrap
+✅ 12-samplesize ✅ 13-longitudinal ✅ 14-complex-survey
+✅ 15-testing ✅ 16-ml-tidymodels
 ```
 
 关键基准值（`survival::pbc`，可作回归测试）：
@@ -41,6 +42,10 @@
 | EPV | 31.4（157 事件 / 5 变量） |
 | 诊断：Se .9/Sp .95 在患病率 0.5% 时 PPV | 0.083 |
 | Meta：高异质 I²=86% 时 PI | [0.28, 5.86] vs CI [0.81, 2.05] |
+| 纵向：同数据 GEE vs GLMM 的 OR | 1.304 vs 1.514 |
+| 复杂设计：183 例整群样本的有效样本量 | **34**（DEFF 5.38） |
+| 数据泄漏：AUC | 含泄漏 **1.000** vs 无泄漏 **0.805** |
+| ML vs LR | LR CV AUC 0.827 > RF 测试 AUC 0.789 |
 
 ### 2.2 链接：逐条实测，抽检复验
 
@@ -95,22 +100,29 @@ An Introduction to the Bootstrap 原著、Clinical Prediction Models(Steyerberg)
 本 skill **不覆盖**（明确写下边界，避免误用）：
 - 工具变量、双重差分、断点回归（仅提及适用场景）
 - 贝叶斯建模（brms/rstan 仅列入包表）
-- 机器学习调参与特征工程（只到"能用"层面）
-- 影像组学、组学数据分析
+- 深度学习 / 影像组学 / 组学数据分析
 - 卫生经济学评价
+- 复杂抽样中的**方差估计细节**（如 replicate weights、刀切法）
+- 生存分析的**联合模型 / landmark 动态预测**
+
+> 2026-12-06 扩展后，纵向与重复测量、复杂设计与整群随机、R 工程、Shiny/API、
+> 机器学习与临床 ML 专题已从未覆盖变为**已覆盖**（ref 15–20）。
 
 ## 四、这个 skill 现在能做什么
 
 **能**：
 - 拿一份临床数据，从清洗走到投稿级表和图
 - 在方法选择上给有依据的建议（含分歧的处理）
-- 避免 13 类以上常见统计陷阱
-- 用 12 个模板快速起项目
+- 处理**纵向/重复测量**（GEE vs 混合模型）与**多中心整群设计**（DEFF）
+- 给统计函数**写测试**、调试静默错误、profiling、打包、接 CI
+- 做**交互工具**（Shiny）与**模型接口**（plumber）
+- 跑通**机器学习全流程**（tidymodels：拆分→配方→CV→调参→SHAP），并识别泄漏
+- 用 17 个模板快速起项目
 
 **不能**：
 - 替代统计学家对具体研究的审阅
-- 保证方法选择在复杂设计中正确（如多中心整群随机）
-- 覆盖罕见设计
+- 覆盖深度学习、影像组学、组学数据
+- 处理极罕见的复杂设计（如自适应平台试验）
 
 ## 五、怎么继续
 
