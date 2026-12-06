@@ -2,32 +2,59 @@
 # 用法：每个新项目复制此文件，改第一行，跑一遍再开始分析
 
 # ---- 1. 依赖 ----------------------------------------------------
-pkgs <- c(
-  "tidyverse",   # 数据操作与绘图
-  "janitor",     # 表格清洗
-  "gtsummary",   # 出版级表格
-  "flextable",   # Word 表格输出
-  "survival",    # 生存分析
-  "survminer",   # KM 图美化
-  "pROC",        # ROC / AUC
-  "rms",         # 列线图 / 校准 / C-index
-  "mice",        # 多重插补
-  "naniar",      # 缺失值探查
-  "emmeans",     # 事后比较 / 边际均值
-  # —— 以下为实测中发现"不装就会在中途报错"的隐式依赖 ——
-  "ResourceSelection",  # Hosmer-Lemeshow 检验（03 用到）
-  "broom.helpers",      # gtsummary 的 add_global_p 依赖（>= 1.20.0）
-  "parameters",         # gtsummary add_global_p 的 anova 后端
-  "dagitty"             # DAG 调整集计算（references/12）
+# 分两组：core 必装；extra 按需（用不到机器学习就别装那 6 个重包）
+pkgs_core <- c(
+  # 数据处理
+  "tidyverse", "janitor", "readxl", "haven",
+  # 表格与报告
+  "gtsummary", "flextable", "knitr", "rmarkdown",
+  # 统计基础
+  "survival", "survminer", "pROC", "rms", "emmeans", "effectsize", "car", "lmtest",
+  # 缺失
+  "mice", "naniar",
+  # 预测与验证
+  "dcurves", "boot",
+  # 隐式依赖（不装会在中途报错，来自实测）
+  "ResourceSelection",   # hoslem.test()
+  "broom.helpers",       # gtsummary::add_global_p() 需 >= 1.20.0
+  "parameters"           # 同上，anova 后端
 )
 
-new_pkgs <- setdiff(pkgs, rownames(installed.packages()))
-if (length(new_pkgs) > 0) {
-  message("安装缺失包：", paste(new_pkgs, collapse = ", "))
-  install.packages(new_pkgs, repos = "https://mirrors.tuna.tsinghua.edu.cn/CRAN/")
+pkgs_extra <- list(
+  # 只想做"主分析 + 常见统计"，装这一个分组即可覆盖 08–12
+  `统计基础补全（08–12）` = c("dagitty", "MatchIt", "cobalt", "PSweight",
+                              "meta", "epiR", "pwr", "pmsampsize", "TrialSize"),
+  `因果推断（08）`      = c("dagitty", "MatchIt", "cobalt", "PSweight"),
+  `Meta 分析（09）`     = c("meta"),
+  `诊断准确性（10）`    = c("epiR"),
+  `样本量（12/17）`     = c("pwr", "pmsampsize", "TrialSize"),
+  `纵向与复杂设计（13/14）` = c("lme4", "geepack", "survey", "performance"),
+  `机器学习（16）`      = c("tidymodels", "ranger", "glmnet", "xgboost", "themis", "shapviz"),
+  `工程与交付（15/18）` = c("testthat", "future", "furrr", "shiny", "plumber")
+)
+
+install_group <- function(pkgs, label) {
+  new <- setdiff(pkgs, rownames(installed.packages()))
+  if (!length(new)) { message("✅ ", label, "：已齐"); return(invisible(TRUE)) }
+  message("安装 ", label, "：", paste(new, collapse = ", "))
+  install.packages(new, repos = "https://mirrors.tuna.tsinghua.edu.cn/CRAN/")
+  still <- setdiff(pkgs, rownames(installed.packages()))
+  if (length(still)) warning(label, " 仍缺：", paste(still, collapse = ", "))
+  invisible(!length(still))
 }
 
-invisible(lapply(pkgs, function(p) {
+# —— 第一次使用：装 core 即可跑 00–12 ——
+install_group(pkgs_core, "核心包")
+
+# —— 需要某条支线时，单独装对应组（按需取消注释）——
+# install_group(pkgs_extra[["机器学习（16）"]], "机器学习")
+# install_group(pkgs_extra[["纵向与复杂设计（13/14）"]], "纵向与复杂设计")
+# install_group(pkgs_extra[["工程与交付（15/18）"]], "工程与交付")
+
+# 一次性装全部（第一次用建议直接跑这行，省得中途缺包）
+invisible(lapply(names(pkgs_extra), function(g) install_group(pkgs_extra[[g]], g)))
+
+invisible(lapply(pkgs_core, function(p) {
   suppressPackageStartupMessages(library(p, character.only = TRUE))
 }))
 
